@@ -1093,6 +1093,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .prof-dist{margin-top:14px;padding:16px 14px 8px;border-radius:22px;background:#fff;text-align:center}
 .pd-km{font-family:'Fraunces','Georgia',serif;font-size:22px;font-weight:600;line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
 .pd-km span{font-size:13px}
+.pd-km .pd-words{font-family:Inter,sans-serif;font-size:14px;font-weight:600}
 .pd-label{margin-top:2px;font-size:11.5px;color:var(--muted)}
 .prof-dist.solo .pd-label{font-size:13px}
 .pd-cities{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
@@ -1419,6 +1420,7 @@ const P  = { name:'Kabir', ini:'K', col:'#FFE6D6', tc:'#9A4A1E', city:'London', 
 const kmLine = () => P.km ? (/km$/.test(P.km) ? P.km + ' apart' : P.km.toLowerCase()) : null;
 
 /* ================= ACCOUNT, LOCATION & INVITE (onboarding) ================= */
+const isCityPick = l => !!l && l.lat != null && CITIES.some(c => Math.abs(c.lat - l.lat) < 1e-6 && Math.abs(c.lon - l.lon) < 1e-6);
 const CITIES = [
   { n: 'Delhi', lat: 28.6139, lon: 77.2090, tz: 'Asia/Kolkata' },
   { n: 'Mumbai', lat: 19.0760, lon: 72.8777, tz: 'Asia/Kolkata' },
@@ -1479,7 +1481,10 @@ function applyAccount(a) {
   PAIR.real = !!(a.partner && a.partner.real);
   if (a.me.loc && a.partner && a.partner.accepted && a.partner.lat != null && a.partner.lon != null) {
     const km = kmBetween(a.me.loc, a.partner);
-    P.km = km < 1 ? 'Right next to each other' : km.toLocaleString('en-IN') + ' km';
+    const rough = isCityPick(a.me.loc) || isCityPick(a.partner);   // one of you only has a city, not a real position
+    P.kmRough = rough;
+    P.km = rough ? (km < 15 ? 'In the same city' : '~' + km.toLocaleString('en-IN') + ' km')
+      : km < 1 ? 'Right next to each other' : km.toLocaleString('en-IN') + ' km';
   } else P.km = null;
 }
 
@@ -1933,7 +1938,7 @@ function profileSheet() {
       <div class="pd-cities">
         <div class="pd-city"><b class="ell">${esc(myCity || 'You')}</b><small>${nowTime(myTz() || 'Asia/Kolkata')}</small></div>
         <div class="pd-mid">
-          <div class="pd-km">${P.km ? (kmNum ? `<b data-count="${esc(kmNum)}">${OPENED.profile ? '0' : esc(P.km.replace(/ km$/, ''))}</b><span> km</span>` : '<b>0</b><span> km</span>') : '—'}</div>
+          <div class="pd-km">${P.km ? (kmNum ? `<b data-count="${esc(kmNum)}">${OPENED.profile ? '0' : esc(P.km.replace(/ km$/, '').replace(/^~/, ''))}</b><span> km</span>` : P.km === 'Right next to each other' ? '<b>0</b><span> km</span>' : `<span class="pd-words">${esc(P.km)}</span>`) : '—'}</div>
           <svg class="pd-line" viewBox="0 0 80 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 Q40 -4 78 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/></svg>
         </div>
         <div class="pd-city"><b class="ell">${esc(P.city || P.name)}</b><small>${P.city ? nowTime(P.tz) : ''}</small></div>
@@ -2008,7 +2013,11 @@ function obLocate() {
   if (!('geolocation' in navigator)) { OB.locFailed = true; OB.err = 'Location isn’t available here. Pick your city below.'; return render(); }
   OB.locBusy = true; OB.err = ''; render();
   navigator.geolocation.getCurrentPosition(
-    p => { const { latitude: lat, longitude: lon } = p.coords; setMyLocation({ lat, lon, city: nearestCity(lat, lon) || 'your location' }); },
+    p => {
+      const { latitude: lat, longitude: lon, accuracy } = p.coords;
+      setMyLocation({ lat, lon, city: nearestCity(lat, lon) || 'your location' });
+      if (accuracy > 1000) setTimeout(() => flash('Your phone gave only an approximate location. Turn on “Precise” for humm.. in location settings'), 1400);
+    },
     () => { OB.locBusy = false; OB.locFailed = true; OB.err = 'We couldn’t get your location. Pick your city below instead.'; render(); },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
@@ -5023,7 +5032,7 @@ function yttView() {
 /* ---------- app updates: notice a new version on the server and offer a one-tap update ----------
    No version numbers to remember: we compare the app file on the server with the one that's running. */
 const UPD = { base: null, busy: false, seen: null };
-var BUILD = '2026-11-10T21:38:53+05:30';   // stamped every time a new version is made
+var BUILD = '2026-11-20T19:01:51+05:30';   // stamped every time a new version is made
 function buildLabel() { return (() => { const d = new Date(BUILD); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); })(); }
 async function appFingerprint() {
   const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' });
@@ -5266,11 +5275,13 @@ async function refreshLocations() {
       const p = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }));
       const { latitude: lat, longitude: lon, accuracy } = p.coords;
       const me = CLOUD.me, moved = me.lat == null ? 1e9 : kmExact(me, { lat, lon }) * 1000;
-      if (accuracy < 500 && moved > 150) {
+      const wasCity = isCityPick(me);
+      if ((accuracy < 500 && moved > 100) || (wasCity && accuracy < 3000)) {
         const fields = { lat, lon, city: nearestCity(lat, lon) || me.city || 'your location', tz: myTz() };
         const r = await CLOUD.sb.from('profiles').update(fields).eq('id', uid());
         if (!r.error) Object.assign(CLOUD.me, fields);
       }
+      if (accuracy > 1000 && !sessionStorage.getItem('humm-approx')) { try { sessionStorage.setItem('humm-approx', '1'); } catch (e) {} setTimeout(() => flash('Location is approximate. Turn on “Precise” for humm.. for an exact distance'), 2500); }
     }
     if (CLOUD.partner && CLOUD.partner.id) {   // and pick up where your person is now
       const { data } = await CLOUD.sb.from('profiles').select('*').eq('id', CLOUD.partner.id).maybeSingle();
