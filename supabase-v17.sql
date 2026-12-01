@@ -80,6 +80,28 @@ create policy "state: read ours"   on public.couple_state for select to authenti
 create policy "state: add ours"    on public.couple_state for insert to authenticated with check (couple_id = public.my_couple());
 create policy "state: change ours" on public.couple_state for update to authenticated using (couple_id = public.my_couple()) with check (couple_id = public.my_couple());
 
+-- ---------- phone notifications (web push): each phone that turned them on ----------
+create table if not exists public.push_subscriptions (
+  endpoint   text primary key,
+  owner      uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  sub        jsonb not null,
+  created_at timestamptz not null default now()
+);
+alter table public.push_subscriptions enable row level security;
+drop policy if exists "push: mine" on public.push_subscriptions;
+create policy "push: mine" on public.push_subscriptions
+  for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
+-- a phone that changes hands moves to whoever is signed in on it now
+create or replace function public.save_push(p_endpoint text, p_sub jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'not signed in'; end if;
+  insert into public.push_subscriptions(endpoint, owner, sub) values (p_endpoint, auth.uid(), p_sub)
+  on conflict (endpoint) do update set owner = auth.uid(), sub = excluded.sub, created_at = now();
+end $$;
+revoke all on function public.save_push(text, jsonb) from public, anon;
+grant execute on function public.save_push(text, jsonb) to authenticated;
+
 -- ---------- notifications: let the app find your person's phones without a secret server key ----------
 create or replace function public.my_partner() returns uuid
 language sql stable security definer set search_path = public as $$
