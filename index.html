@@ -168,7 +168,7 @@ nav span.t{font-size:11px;font-weight:600}
 /* floating dock nav */
 nav.dock{position:absolute;left:18px;right:18px;bottom:20px;height:auto;z-index:6;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;grid-template-columns:none}
 .dock-pill{flex:1;height:64px;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:linear-gradient(#FFFFFF,#FAF9FC);border:1px solid #E6E6EA;box-shadow:0 14px 34px rgba(20,30,60,.13),inset 0 1px 0 #fff}
-.dock-item{flex:1;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:9px;color:#8A90A0;padding:0 14px;transition:flex-grow .4s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
+.dock-item{flex:1;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:9px;color:#6B6B76;padding:0 14px;transition:flex-grow .4s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
 .dock-item.on{flex:1.9;background:var(--accent-tint);color:#17171C}
 .dock-ico{display:flex}
 .dock-label{font-size:14px;font-weight:600;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -342,7 +342,7 @@ body,.phone{font-family:'Inter Tight','Plus Jakarta Sans',system-ui,sans-serif}
 .now-who{font-size:12px;font-weight:700;color:var(--ink)}
 .now-who span{font-weight:500;color:var(--muted)}
 .now-text{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-top:3px;color:var(--ink)}
-.now-card.empty .now-text{color:#A3A9B6;font-weight:600}
+.now-card.empty .now-text{color:#7C8190;font-weight:600}
 .st-row{gap:10px;margin:14px -24px 0;padding:2px 24px 6px}
 .st-tile{flex-shrink:0;width:78px;display:flex;flex-direction:column;align-items:center;gap:7px}
 .st-ico{width:58px;height:58px;border-radius:18px;background:#fff;color:#3B4252;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(20,30,60,.06);transition:background-color .25s,color .25s,transform .25s}
@@ -350,7 +350,7 @@ body,.phone{font-family:'Inter Tight','Plus Jakarta Sans',system-ui,sans-serif}
 .st-tile.on .st-ico{background:var(--accent);color:#fff;box-shadow:0 10px 22px var(--accent-shadow)}
 .st-lbl{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.2}
 .st-tile.on .st-lbl{color:var(--accent)}
-.think-btn{width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(20,30,60,.06);color:#A3A9B6;transition:box-shadow .5s}
+.think-btn{width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(20,30,60,.06);color:#7C8190;transition:box-shadow .5s}
 .think-btn b{color:var(--ink)}
 .think-ico{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#FFE7A3,#F7B267);color:#8A4A10;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .5s}
 .think-btn.glow{box-shadow:0 0 0 6px rgba(247,178,103,.22),0 16px 34px rgba(247,178,103,.32)}
@@ -368,7 +368,7 @@ body,.phone{font-family:'Inter Tight','Plus Jakarta Sans',system-ui,sans-serif}
 
 /* chrome in the new palette */
 .dock-item.on{background:var(--accent-tint)!important;color:var(--accent)!important}
-.dock-item{color:#8A90A0!important}
+.dock-item{color:#6B6B76!important}
 .list-card,.strip,.mini,.dock-pill,.dock-add:not(.on),.dropzone{box-shadow:0 10px 26px rgba(20,30,60,.07)!important}
 .seg{background:#E6E6EA!important}
 .chip.on,.join-btn{background:var(--accent)}
@@ -425,13 +425,13 @@ nav.dock::before{background:linear-gradient(rgba(255,255,255,0),#fff 55%)!import
 #list.list-card{padding:0}
 .song-row{display:grid;grid-template-columns:24px 52px minmax(0,1fr) 16px 36px;align-items:center;column-gap:14px;width:100%;padding:8px 0;border-radius:14px;text-align:left;transition:background-color .2s}
 .song-row:hover{background:#F6F6F7}
-.sr-num{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;color:#A3A9B6;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;height:16px}
+.sr-num{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;color:#7C8190;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;height:16px}
 .sr-text{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .sr-title{display:block;font-size:15.5px;font-weight:700;line-height:1.25;color:var(--ink)}
 .song-row.cur .sr-title{color:var(--accent)}
 .sr-sub{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;line-height:1.25;color:var(--muted)}
 .sr-sub .avatar{flex-shrink:0}
-.sr-note{display:flex;justify-content:center;color:#A3A9B6}
+.sr-note{display:flex;justify-content:center;color:#7C8190}
 .sr-dur{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
 
 /* glass dock + mini player: content shows through, softly blurred */
@@ -510,7 +510,7 @@ button.letter-count{min-height:36px}
 .lt.k{align-self:flex-start;transform:rotate(-.6deg)}
 .lt.a{align-self:flex-end;background:var(--accent-tint);transform:rotate(.6deg)}
 .lt-meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent-dim)}
-.lt-re{font-family:'DM Mono',monospace;font-size:11px;color:#A3A9B6;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt-re{font-family:'DM Mono',monospace;font-size:11px;color:#7C8190;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt-text{margin:8px 0 0;font-family:'DM Mono',monospace;font-size:14px;line-height:1.55;color:#17181D}
 .lt-song{margin-top:10px;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:34px;padding:0 10px 0 4px;border-radius:999px;background:#fff;font-size:12px;font-weight:600;color:var(--ink)}
 .lt-sign{margin-top:8px;font-family:'Caveat','Segoe Print',cursive;font-size:24px;line-height:1;color:var(--accent);text-align:right}
@@ -573,10 +573,10 @@ button.letter-count{min-height:36px}
 .ob-btn.small{height:44px;font-size:14px;border-radius:12px}
 .ob-link{margin-top:8px;font-size:14px;color:var(--muted);min-height:40px;text-align:center}
 .ob-link b{color:var(--accent);font-weight:600}
-.ob-fine{margin:2px 0 0;font-size:12px;color:#A3A9B6;text-align:center}
+.ob-fine{margin:2px 0 0;font-size:12px;color:#7C8190;text-align:center}
 .ob-err{padding:10px 14px;border-radius:12px;background:#FFF1F0;color:#B4342D;font-size:13px;font-weight:500}
 .ob > .ob-err{margin-top:16px}
-.ob-or{display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:#A3A9B6;font-size:12.5px}
+.ob-or{display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:#7C8190;font-size:12.5px}
 .ob-or::before,.ob-or::after{content:'';flex:1;height:1px;background:#ECEDF1}
 .ob-search{height:48px;border:1px solid #E1E3E8;border-radius:14px;padding:0 16px;font-size:15px;outline:none;color:var(--ink)}
 .ob-search:focus{border-color:var(--accent)}
@@ -600,7 +600,7 @@ button.letter-count{min-height:36px}
 .joined-heart{color:#E04A6A;display:flex;animation:beat 1.4s ease-in-out infinite}
 .code-card{margin-top:26px;width:100%;max-width:330px;padding:18px;border-radius:22px;background:#F3F3F6}
 .code{margin-top:6px;font-family:'DM Mono',ui-monospace,monospace;font-size:30px;letter-spacing:.14em;color:var(--accent)}
-.code-link{font-family:'DM Mono',monospace;font-size:12px;color:#8A90A0;margin-top:2px}
+.code-link{font-family:'DM Mono',monospace;font-size:12px;color:#6B6B76;margin-top:2px}
 .km-big{display:inline-block;margin:10px 0 4px;font-family:'Fraunces','Georgia',serif;font-size:26px;font-weight:600;color:var(--accent)}
 .prof-rows{margin:20px 0 14px;display:flex;flex-direction:column}
 .prof-rows div{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid #EFEFF2;font-size:14px}
@@ -632,7 +632,7 @@ button.pair-badge{cursor:pointer}
 .ses-progress{margin-top:18px}
 .ses-track{height:4px;border-radius:2px;background:#ECEDF1;overflow:hidden}
 .ses-track .bar{height:100%;border-radius:2px;background:var(--accent)}
-.ses-times{display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:#8A90A0;font-variant-numeric:tabular-nums}
+.ses-times{display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:#6B6B76;font-variant-numeric:tabular-nums}
 .ses-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:14px}
 .ses-ctl{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .ses-play{width:68px;height:68px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
@@ -651,7 +651,7 @@ button.pair-badge{cursor:pointer}
 .ses-row{display:flex;align-items:center;gap:8px}
 .ses-compose{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:48px;padding:0 4px 0 14px;border-radius:999px;background:#F5F5F7}
 .ses-compose input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-family:'DM Mono',monospace;font-size:14px;color:#17181D}
-.ses-compose input::placeholder{color:#A3A9B6}
+.ses-compose input::placeholder{color:#7C8190}
 .ses-compose button{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#E3E4E9;color:#fff;transition:background .2s}
 .ses-compose button.on{background:var(--accent)}
 .ses-row .ses-react{flex-shrink:0;padding:4px;gap:0}
@@ -880,7 +880,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 /* password eye + forgot */
 .pw-wrap{position:relative;display:block}
 .pw-wrap input{width:100%;box-sizing:border-box;padding-right:52px!important}
-.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#8A90A0;border-radius:12px}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#6B6B76;border-radius:12px}
 .pw-eye:hover{color:var(--accent)}
 .ob-forgot{align-self:flex-end;margin-top:-4px;font-size:13.5px;font-weight:600;color:var(--accent);min-height:36px;padding:0 2px}
 .mail-doodle{color:var(--accent);margin:0 auto 8px}
@@ -990,7 +990,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .sp-buds{position:absolute;bottom:calc(100% + 12px);left:50%;height:138px;margin-left:-46px;opacity:0;transform:translateY(-36px);will-change:transform,opacity}
 .sp-buds .buds{display:block;overflow:visible}
 #splash .buds{color:#17181D!important}
-.sp-tag{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font-family:'Inter Tight','Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;color:#8A90A0;opacity:0}
+.sp-tag{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font-family:'Inter Tight','Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;color:#6B6B76;opacity:0}
 #splash.go .sp-buds{animation:spDrop .9s cubic-bezier(.22,1,.36,1) .4s forwards}
 #splash.go .sp-dot{animation:spBob .42s cubic-bezier(.45,0,.55,1) 1s 2 alternate}
 #splash.go .sp-dot:nth-of-type(3){animation-delay:1.12s}
@@ -1104,9 +1104,9 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .pd-mid{display:flex;flex-direction:column;align-items:center;min-width:84px}
 .pd-line{width:76px;height:12px;color:var(--accent-dim);margin:3px 0 0}
 .pd-update{margin-top:8px;height:30px;padding:0 10px;border-radius:999px;background:transparent;color:var(--accent);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.pg-title{margin:18px 4px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A90A0}
+.pg-title{margin:18px 4px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6B76}
 .prof-sheet .theme-row{margin-top:0}
-.pg-hint{margin:8px 4px 0;font-size:12px;line-height:1.45;color:#8A90A0}
+.pg-hint{margin:8px 4px 0;font-size:12px;line-height:1.45;color:#6B6B76}
 .pg-card{border-radius:18px;background:#fff;overflow:hidden}
 .pg-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;font-size:15px;font-weight:600;color:var(--ink);text-align:left;border-top:1px solid #F0F0F3}
 .pg-row:first-child{border-top:0}
@@ -1219,7 +1219,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .g-hero{color:#17181D;display:flex;justify-content:center;margin-top:6px}
 .g-h{margin:8px 0 0;font-family:'Fraunces','Georgia',serif;font-weight:600;font-size:28px;letter-spacing:-.01em;color:var(--ink)}
 .g-sub{margin:6px auto 0;max-width:290px;font-size:14px;line-height:1.5;color:var(--muted)}
-.g-label{margin:20px 2px 10px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A90A0}
+.g-label{margin:20px 2px 10px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6B76}
 .g-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g-cat{min-height:46px;padding:8px 12px;border-radius:14px;background:#F3F3F6;color:var(--ink);font-size:14px;font-weight:600;text-align:left;border:1.5px solid transparent;transition:background .15s,border-color .15s}
 .g-cat.on{background:#fff;border-color:var(--accent);color:var(--accent)}
@@ -1317,14 +1317,14 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .ytt-ctl button[disabled]{opacity:.35}
 .ytt-scroll{flex:1;overflow-y:auto;margin-top:12px;padding:0 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid #F0F0F3;scrollbar-width:none}
 .ytt-scroll::-webkit-scrollbar{display:none}
-.ytt-search{display:flex;align-items:center;gap:8px;height:50px;margin-top:14px;padding:0 6px 0 16px;border-radius:999px;background:#F3F3F6;color:#8A90A0}
+.ytt-search{display:flex;align-items:center;gap:8px;height:50px;margin-top:14px;padding:0 6px 0 16px;border-radius:999px;background:#F3F3F6;color:#6B6B76}
 .ytt-search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:15px;color:var(--ink)}
 .ytt-search input::-webkit-search-cancel-button{display:none}
 .ytt-search button{height:38px;min-width:76px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .ytt-ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ytt-ideas button{height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #E6E7EC;color:var(--ink);font-size:13px;font-weight:600}
 .ytt-msg{margin:12px 4px 0;font-size:13px;line-height:1.5;color:var(--muted)}
-.ytt-h{display:flex;align-items:center;gap:8px;margin:20px 4px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A90A0}
+.ytt-h{display:flex;align-items:center;gap:8px;margin:20px 4px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6B76}
 .ytt-h span{font-weight:600;letter-spacing:0;text-transform:none}
 .ytt-h button{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--accent)}
 .ytt-sub{margin:10px 4px 2px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
@@ -1341,9 +1341,9 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .ytt-tx{min-width:0;display:flex;flex-direction:column;gap:3px}
 .ytt-tx b{font-size:14px;font-weight:600;color:var(--ink)}
 .ytt-tx small{font-size:12px;color:var(--muted);display:flex;align-items:center;min-width:0}
-.ytt-mini{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8A90A0;flex-shrink:0}
+.ytt-mini{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6B6B76;flex-shrink:0}
 .ytt-mini:active{background:#F3F3F6}
-.ytt-credit{margin:22px 0 0;text-align:center;font-size:11px;color:#A3A9B6}
+.ytt-credit{margin:22px 0 0;text-align:center;font-size:11px;color:#7C8190}
 @media (prefers-reduced-motion:reduce){.ytt-eq b{animation:none}}
 .pg-val.muted{color:var(--muted);font-weight:500;font-size:13px}
 .react-layer{position:absolute;left:0;right:0;bottom:120px;height:260px;pointer-events:none;z-index:75}
@@ -1351,13 +1351,161 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .prof-rename svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .lt-compose{display:flex;align-items:center;gap:8px;margin:0 14px;padding:8px 6px calc(10px + env(safe-area-inset-bottom)) 16px;border-top:1px dashed #E3E0D6;background:#fff}
 .lt-compose input{flex:1;min-width:0;height:46px;border:0;outline:none;background:transparent;font-family:'DM Mono',monospace;font-size:15px;color:#17181D}
-.lt-compose input::placeholder{color:#A3A9B6}
+.lt-compose input::placeholder{color:#7C8190}
 .lt-compose button{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#E9EAEE;color:#fff;transition:background .2s,transform .2s}
 .lt-compose button.on{background:var(--accent);transform:scale(1.04)}
 .lt-empty{text-align:center;color:var(--muted);font-size:14px;margin:30px 0}
 .dlg-btn[disabled]{opacity:.7}
 .dlg-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
 @media (prefers-reduced-motion:reduce){.prof-sheet.sheetUp > *,.dlg,.dlg-ico,.prof-head .joined-heart{animation:none!important}}
+
+/* ===================== v17: springs, connection states, sign-in code, hearts, chat ===================== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.18,.36,1);--out:cubic-bezier(.16,1,.3,1)}
+@supports (animation-timing-function:linear(0,1)){:root{
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --spring-soft:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.1%,1)}}
+.press{transition:transform .5s var(--spring),background-color .2s,opacity .2s,color .2s,box-shadow .2s}
+.press:active:not(:disabled){transform:scale(.93);transition:transform .08s ease-out}
+.press:disabled{cursor:default}
+.screen{animation:fadeUp .6s var(--spring-soft) both}
+.screen.from-r{animation:v17InR .62s var(--spring-soft) both}
+.screen.from-l{animation:v17InL .62s var(--spring-soft) both}
+@keyframes v17InR{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes v17InL{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.sheetUp{animation:slideUp .66s var(--spring-soft) both}
+.fadeIn{animation:fadeIn .3s ease both}
+.dlg{animation:v17Dlg .5s var(--spring) both}
+@keyframes v17Dlg{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
+.sheet-out{animation:v17Down .24s cubic-bezier(.4,0,1,1) both!important}
+@keyframes v17Down{to{transform:translateY(104%)}}
+.dlg-out{animation:v17DlgOut .15s ease-in both!important}
+@keyframes v17DlgOut{to{opacity:0;transform:scale(.94)}}
+.wrap-out .sheet-backdrop,.wrap-out .dlg-backdrop{transition:opacity .22s;opacity:0!important}
+.dragging{transition:none!important;animation:none!important;will-change:transform}
+.ytt-hide{opacity:0!important;transition:opacity .12s!important}
+.screen .list-card > *,.screen .pl-grid > *,.ytt-pane > .ytt-row{animation:v17Rise .55s var(--spring-soft) both}
+@keyframes v17Rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.screen .list-card > *:nth-child(1),.screen .pl-grid > *:nth-child(1),.ytt-pane > .ytt-row:nth-of-type(1){animation-delay:0ms}.screen .list-card > *:nth-child(2),.screen .pl-grid > *:nth-child(2),.ytt-pane > .ytt-row:nth-of-type(2){animation-delay:28ms}.screen .list-card > *:nth-child(3),.screen .pl-grid > *:nth-child(3),.ytt-pane > .ytt-row:nth-of-type(3){animation-delay:56ms}.screen .list-card > *:nth-child(4),.screen .pl-grid > *:nth-child(4),.ytt-pane > .ytt-row:nth-of-type(4){animation-delay:84ms}.screen .list-card > *:nth-child(5),.screen .pl-grid > *:nth-child(5),.ytt-pane > .ytt-row:nth-of-type(5){animation-delay:112ms}.screen .list-card > *:nth-child(6),.screen .pl-grid > *:nth-child(6),.ytt-pane > .ytt-row:nth-of-type(6){animation-delay:140ms}.screen .list-card > *:nth-child(7),.screen .pl-grid > *:nth-child(7),.ytt-pane > .ytt-row:nth-of-type(7){animation-delay:168ms}.screen .list-card > *:nth-child(8),.screen .pl-grid > *:nth-child(8),.ytt-pane > .ytt-row:nth-of-type(8){animation-delay:196ms}.screen .list-card > *:nth-child(9),.screen .pl-grid > *:nth-child(9),.ytt-pane > .ytt-row:nth-of-type(9){animation-delay:224ms}.screen .list-card > *:nth-child(10),.screen .pl-grid > *:nth-child(10),.ytt-pane > .ytt-row:nth-of-type(10){animation-delay:252ms}.screen .list-card > *:nth-child(11),.screen .pl-grid > *:nth-child(11),.ytt-pane > .ytt-row:nth-of-type(11){animation-delay:280ms}.screen .list-card > *:nth-child(12),.screen .pl-grid > *:nth-child(12),.ytt-pane > .ytt-row:nth-of-type(12){animation-delay:308ms}
+.nope{animation:v17Nope .38s var(--spring)}
+@keyframes v17Nope{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-2px)}}
+/* toasts: drop in with a little bounce, wrap to two lines instead of cutting off */
+.toast{top:calc(14px + env(safe-area-inset-top));white-space:normal;text-align:center;line-height:1.35;max-width:min(360px,calc(100% - 32px));width:max-content;padding:10px 18px;animation:v17Toast .55s var(--spring) both;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@keyframes v17Toast{from{opacity:0;transform:translate(-50%,-14px) scale(.92)}to{opacity:1;transform:translate(-50%,0)}}
+.net-shown .toast{top:calc(56px + env(safe-area-inset-top))}
+/* long names never break the layout */
+.prof-names,.ses-title,.ob-h{overflow-wrap:anywhere}
+.prof-names,.ses-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* contrast */
+.muted{color:#6B6B76}
+/* ----- connection bar ----- */
+.net-bar{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);padding:8px 14px 8px 12px;border-radius:999px;background:#17181D;color:#fff;font-size:12.5px;font-weight:600;box-shadow:0 10px 26px rgba(20,20,30,.22);animation:v17Toast .55s var(--spring) both;pointer-events:none}
+.net-bar.rt{background:#fff;color:var(--ink);border:1px solid #E6E6EA}
+.net-bar.back{background:#1F8A55}
+.net-bar.out{transition:opacity .25s,transform .25s;opacity:0;transform:translate(-50%,-10px)}
+.net-spin{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:v17Spin .8s linear infinite;flex-shrink:0;opacity:.8}
+@keyframes v17Spin{to{transform:rotate(360deg)}}
+/* ----- sign-in code ----- */
+.code-doodle{display:flex;justify-content:flex-start;margin:4px 0 6px}
+.code-doodle .mail-doodle{width:92px;height:auto}
+.otp-wrap{position:relative;margin-top:22px}
+.otp-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;letter-spacing:2em;caret-color:transparent;z-index:2;border:0;background:transparent;color:transparent}
+.otp-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.otp-box{height:58px;border-radius:14px;border:1.5px solid #E2E3E8;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .4s var(--spring)}
+.otp-box.full{border-color:var(--ink)}
+.otp-wrap:focus-within .otp-box.cur{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+.otp-wrap:focus-within .otp-box.cur:empty::after{content:'';width:2px;height:24px;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.otp-box.pop{animation:v17Pop .42s var(--spring)}
+@keyframes v17Pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.otp-wrap.busy .otp-box{border-color:var(--accent);animation:v17Breathe 1s ease-in-out infinite alternate}
+@keyframes v17Breathe{to{opacity:.55}}
+.otp-wrap.shake{animation:v17Shake .5s var(--spring)}
+@keyframes v17Shake{15%{transform:translateX(-10px)}35%{transform:translateX(9px)}55%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
+.ob-link:disabled{opacity:.55}
+.ob-btn .dlg-spin{vertical-align:-3px;margin-right:6px;border-color:rgba(255,255,255,.45);border-top-color:#fff}
+/* ----- phone number with country code ----- */
+.ph-field{display:flex;flex-direction:column;gap:6px}
+.ph-field > label span{font-size:13px;font-weight:600;color:var(--ink)}
+.ph-wrap{display:flex;align-items:stretch;border:1.5px solid #E2E3E8;border-radius:14px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.ph-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+.ph-wrap.bad{border-color:#D9443B}
+.ph-cc{position:relative;display:flex;align-items:center;padding:0 10px 0 12px;border-right:1px solid #ECECEF;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;min-width:84px}
+.ph-cc select{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
+.ph-cc b{font-weight:600}
+.ph-cc b::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.6px solid #6B6B76;border-bottom:1.6px solid #6B6B76;transform:rotate(45deg) translate(-2px,-2px);margin-left:8px}
+.ph-wrap input{flex:1;min-width:0;border:0!important;box-shadow:none!important;outline:0;background:transparent;padding:14px 12px;font-size:16px}
+.ph-field > input{border:1.5px solid #E2E3E8;border-radius:14px;padding:14px;font-size:16px}
+.field-err{color:#B4342D;font-size:12.5px;font-weight:500;animation:fadeUp .35s var(--spring-soft) both}
+.ph-switch{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);padding:6px 0;min-height:32px}
+/* ----- hearts ----- */
+.fav-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#6B6B76;flex-shrink:0}
+.fav-btn.on{color:#E04A6A}
+.fav-btn.pop svg{animation:v17Heart .6s var(--spring)}
+.fav-btn.pop::after{content:'';position:absolute;inset:8px;border-radius:50%;border:2px solid #E04A6A;animation:v17Ring .55s ease-out both;pointer-events:none}
+@keyframes v17Heart{0%{transform:scale(.6)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes v17Ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.fav-them{position:absolute;right:3px;bottom:4px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#E04A6A;color:#fff;font-style:normal;font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;font-family:Inter,system-ui,sans-serif}
+.pl-info.has-fav{position:relative;padding-right:46px;padding-left:46px}
+.pl-fav{position:absolute;right:-6px;top:50%;margin-top:-30px}
+.ytt-top-fav{margin-right:-6px}
+.ytt-row .fav-btn.ytt-mini{width:40px;height:40px}
+/* ----- listen online: reactions, tabs, chat ----- */
+.ytt-stage{position:relative}
+.ytt-reacts{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.ytt-reacts button{width:46px;height:46px;border-radius:50%;background:#F4F4F6;display:flex;align-items:center;justify-content:center}
+.ytt-reacts button:active:not(:disabled){transform:scale(.82)}
+.ytt-status.away .dot{background:#F2A33A}
+.ytt-tabs{display:flex;gap:6px;margin:16px 0 4px;padding:4px;background:#F2F2F5;border-radius:14px}
+.ytt-tabs button{flex:1;height:38px;border-radius:11px;font-size:13.5px;font-weight:600;color:#55596A;display:flex;align-items:center;justify-content:center;gap:6px}
+.ytt-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,20,30,.08)}
+.ytt-tabs i{display:none;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#E04A6A;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;align-items:center;justify-content:center}
+.ytt-tabs i.on{display:inline-flex;animation:v17Pop .4s var(--spring)}
+.ytt-pane{min-height:120px}
+.ytt-search.off{opacity:.6}
+.ytt-search button.on{background:var(--accent);color:#fff}
+.ytt-msg.err{color:#B4342D}
+.yc-list{display:flex;flex-direction:column;gap:6px;padding:10px 2px 6px;min-height:140px}
+.yc{max-width:80%;display:flex;flex-direction:column;animation:v17Bub .45s var(--spring) both}
+.yc span{padding:9px 13px;border-radius:18px;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.yc small{font-size:10.5px;color:#7A7F8E;margin:3px 8px 0}
+.yc.a{align-self:flex-end;align-items:flex-end}.yc.a span{background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+.yc.k{align-self:flex-start}.yc.k span{background:#F1F1F4;color:var(--ink);border-bottom-left-radius:6px}
+.yc.pending span{opacity:.6}
+@keyframes v17Bub{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.yc-day{align-self:center;font-family:'DM Mono',monospace;font-size:10.5px;color:#7A7F8E;margin:8px 0 2px;text-transform:lowercase}
+.yc-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 20px;color:#55596A}
+.yc-empty span{width:44px;height:44px;border-radius:50%;background:#FDECEF;color:#E04A6A;display:flex;align-items:center;justify-content:center}
+.yc-empty b{font-size:14.5px;color:var(--ink)}.yc-empty small{font-size:12.5px;line-height:1.45;max-width:260px}
+.yc-empty.small{padding:18px}
+.yc-compose{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;align-items:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -12px 16px -6px #fff}
+.yc-compose input{flex:1;min-width:0;height:46px;border-radius:23px;border:1.5px solid #E2E3E8;padding:0 16px;font-size:16px;background:#fff;outline:0;transition:border-color .2s}
+.yc-compose input:focus{border-color:var(--accent)}
+.yc-compose button{width:46px;height:46px;border-radius:50%;background:#EDEDF1;color:#8C90A0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yc-compose button.on{background:var(--accent);color:#fff;transform:scale(1.04)}
+.react-fixed{position:fixed;z-index:2147483000;pointer-events:none;overflow:visible}
+.react-pop{position:absolute;bottom:14%;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 8px 20px rgba(20,20,30,.18);animation:v17Float 1.6s cubic-bezier(.2,.7,.3,1) both}
+.react-pop i{position:absolute;right:-4px;bottom:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid #fff}
+@keyframes v17Float{0%{opacity:0;transform:translateY(20px) scale(.4)}15%{opacity:1;transform:translateY(0) scale(1.15)}30%{transform:translateY(-30px) scale(1)}100%{opacity:0;transform:translate(var(--dx,0),-190px) rotate(var(--r,0))}}
+.g-card-art{position:relative}
+.g-dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#E04A6A;border:2px solid #fff}
+.g-wait{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#17181D;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;animation:v17Toast .5s var(--spring) both}
+/* ----- profile: storage + help ----- */
+.store-row{border-bottom:0!important}
+.store-bar{height:8px;border-radius:4px;background:#EEEFF2;margin:0 16px 14px;overflow:hidden}
+.store-bar i{display:block;height:100%;border-radius:4px;background:var(--accent);transform-origin:left;animation:v17Grow .9s var(--spring-soft) both}
+.store-bar.warn i{background:#E2972A}.store-bar.full i{background:#D9443B}
+.store-warn{color:#B86F10!important}.store-full{color:#B4342D!important}
+@keyframes v17Grow{from{transform:scaleX(0)}}
+.store-note{margin:-6px 16px 14px;font-size:12.5px;line-height:1.45;color:#55596A}
+.nh-steps{text-align:left;margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.55;color:#45495A}
+.nh-steps li{margin:4px 0}
+/* bigger targets */
+.join-btn{min-height:40px;min-width:64px}
+.sheet-grab{position:absolute;top:6px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:#E3E4E8;z-index:2}
+@media (prefers-reduced-motion:reduce){
+  .screen,.screen.from-r,.screen.from-l,.sheetUp,.dlg,.toast,.net-bar,.yc,.otp-box.pop,.fav-btn.pop svg,.screen .list-card > *,.ytt-pane > .ytt-row,.store-bar i,.react-pop{animation-duration:.01ms!important;animation-delay:0ms!important}
+  .press,.press:active{transition:none!important;transform:none!important}
+}
 </style>
 <script>
 /* paint the splash in the saved colour before anything shows */
@@ -1577,10 +1725,9 @@ function onboardView() {
       <h1 class="ob-h" style="margin-top:18px">Music for two,<br>wherever you are</h1>
       <p class="ob-p">Listen to the same song at the same time, leave little notes, and always know how far apart you are.</p>
       <div class="ob-foot">
-        <button class="press ob-btn" data-act="ob" data-to="signup">Create an account</button>
+        <button class="press ob-btn" data-act="ob" data-to="email">Continue with email</button>
         <button class="press ob-btn ghost" data-act="ob" data-to="join">I have an invite code</button>
-        <button class="press ob-link" data-act="ob" data-to="login">Already have an account? <b>Log in</b></button>
-        ${CLOUD.sb && CLOUD.sb.demo ? '<p class="ob-fine" style="margin-top:2px">Preview mode: accounts and songs stay on this phone</p>' : ''}
+        <button class="press ob-link" data-act="ob" data-to="login">Prefer a password? <b>Log in</b></button>
       </div>
     </div>`;
     case 'signup': return `<div class="ob">
@@ -1610,7 +1757,7 @@ function onboardView() {
       </div>
       <div class="ob-foot">
         <button class="press ob-btn" data-act="oblogin" ${OB.busy ? 'disabled' : ''}>${OB.busy ? 'Logging in…' : 'Log in'}</button>
-        <button class="press ob-link" data-act="ob" data-to="signup">New here? <b>Create an account</b></button>
+        <button class="press ob-link" data-act="ob" data-to="email">New here? <b>Get a sign-in code</b></button>
       </div>
     </div>`;
     case 'forgot': return OB.resetSent ? `<div class="ob ob-center">
@@ -1739,7 +1886,7 @@ function onboardView() {
         <p class="ob-p">${iv.found ? `Music for two, wherever you are${iv.city ? `. ${nm} is in ${esc(iv.city)}` : ''}. Make an account and you two are connected straight away.` : 'Make an account and you\'ll be connected straight away.'}</p>`}
       <div class="ob-foot">
         <button class="press ob-btn" data-act="obinvsignup">Create my account</button>
-        <button class="press ob-link" data-act="obinvlogin">I already have an account · <b>Log in</b></button>
+        <button class="press ob-link" data-act="obinvlogin">I already have an account · <b>Sign in</b></button>
       </div>
     </div>`; }
     case 'confirm': return `<div class="ob ob-center">
@@ -2604,7 +2751,7 @@ function upload() {
     <div style="display:flex;flex-direction:column;align-items:center;margin-top:18px">
       <button class="press up-cover" data-act="pickcover" aria-label="Choose cover photo">
         ${u.img ? `<img src="${u.img}" alt="" style="width:100%;height:100%;object-fit:cover">`
-                : `<span style="color:#A3A9B6;display:flex">${svg(48, '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"')}</span>`}
+                : `<span style="color:#7C8190;display:flex">${svg(48, '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"')}</span>`}
         <span class="up-cover-btn">${icoCamera} ${u.img ? 'Change cover' : 'Add cover photo'}</span>
       </button>
       <div class="muted" style="font-size:12px;margin-top:10px">${src}</div>
@@ -2664,12 +2811,12 @@ function songsScreen() {
       <div><h1 class="title sh-title">Our Songs</h1></div>
       <button class="icon-btn press" data-act="togglesearch" aria-label="Search our songs" style="background:${S.searchOpen ? 'var(--accent-soft)' : '#EFEFF1'};color:${S.searchOpen ? 'var(--accent)' : 'var(--lav-ink)'}">${I.search(20)}</button>
     </div>
-    <div class="px muted sh-hide" style="font-size:13px;margin-top:6px">${paired() ? `${ME.name} & ${P.name} · ${ALL.length} songs · ${together} min together this week` : `${ME.name} · ${ALL.length} songs`}</div>
+    <div class="px muted sh-hide" style="font-size:13px;margin-top:6px">${paired() ? `${esc(ME.name)} & ${esc(P.name)} · ${plural(ALL.length, 'song')}${together ? ` · ${together} min together` : ''}` : `${esc(ME.name)} · ${plural(ALL.length, 'song')}`}</div>
     ${S.openPl && S.lib === 'playlists' ? '' : `<div class="px lib-seg" role="tablist">
-      <button class="press ${S.lib !== 'playlists' ? 'on' : ''}" data-act="libtab" data-v="songs" role="tab" aria-selected="${S.lib !== 'playlists'}">Songs <span>${ALL.length}</span></button>
+      <button class="press ${S.lib !== 'playlists' && S.lib !== 'loved' ? 'on' : ''}" data-act="libtab" data-v="songs" role="tab" aria-selected="${S.lib !== 'playlists' && S.lib !== 'loved'}">Songs <span>${ALL.length}</span></button>
       <button class="press ${S.lib === 'playlists' ? 'on' : ''}" data-act="libtab" data-v="playlists" role="tab" aria-selected="${S.lib === 'playlists'}">Playlists <span>${PL.length}</span></button>
     </div>`}
-    ${S.searchOpen && S.lib !== 'playlists' ? `<div class="px fadeIn" style="padding-top:14px">
+    ${S.searchOpen && S.lib !== 'playlists' && S.lib !== 'loved' ? `<div class="px fadeIn" style="padding-top:14px">
       <label for="q" class="sr-only">Search our songs</label>
       <div class="search-box">${I.search(18)}
         <input id="q" type="text" placeholder="Search our songs" value="${esc(S.query)}" autocomplete="off">
@@ -2746,7 +2893,7 @@ function player(anim) {
   return `<div class="overlay pl ${anim ? 'sheetUp' : ''}">
     <div class="pl-head">
       <button class="icon-btn press" data-act="close" aria-label="Close player">${I.chevD}</button>
-      <div style="text-align:center;min-width:0"><div class="mono-label" style="color:#8A90A0">playing from</div><div class="display ell" style="font-size:14px;font-weight:700;margin-top:2px;color:var(--lav-ink)">${esc(S.ctx)}</div></div>
+      <div style="text-align:center;min-width:0"><div class="mono-label" style="color:#6B6B76">playing from</div><div class="display ell" style="font-size:14px;font-weight:700;margin-top:2px;color:var(--lav-ink)">${esc(S.ctx)}</div></div>
       <button class="icon-btn press" data-act="notes" aria-label="Notes on this song${ns.length ? ' (' + ns.length + ')' : ''}" style="position:relative">${icoPen}${ns.length ? `<span class="badge">${ns.length}</span>` : ''}</button>
     </div>
 
@@ -2881,7 +3028,7 @@ function banner() {
     <div style="position:relative">${cover(s, 42, 10, 'none')}<span class="strip-av">${avatar(P, 20, true)}</span></div>
     <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${S.banner.invite ? P.name + ' wants to listen together' : P.name + ' started listening'}</div><div class="muted ell" style="font-size:12px;margin-top:1px">${esc(s.t)} · ${esc(s.a)}</div></div>
     <button class="press join-btn" data-act="bannerjoin">Join</button>
-    <button class="press" data-act="bannerclose" aria-label="Dismiss" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#8A90A0">${I.x}</button>
+    <button class="press" data-act="bannerclose" aria-label="Dismiss" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#6B6B76">${I.x}</button>
   </div>`;
 }
 function fitAll() {
@@ -3479,8 +3626,8 @@ app.addEventListener('click', e => {
     case 'deleteacctno': S.confirmDelete = false; render(); break;
     case 'deleteacctyes': deleteAccount(); break;
     case 'obnewpass': obNewPass(); break;
-    case 'obinvsignup': obGo('signup'); break;
-    case 'obinvlogin': obGo('login'); break;
+    case 'obinvsignup': obGo('email'); break;
+    case 'obinvlogin': obGo('email'); break;
     case 'obretry': cloudStart(); break;
     case 'playfor': {
       const pick = S.partner.songId || ALL[0];
@@ -3626,7 +3773,10 @@ const cloudErr = (e, fallback) => {
   if (/Email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link';
   if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again';
   if (/Password should be/i.test(m)) return 'Use at least 6 characters for your password';
-  if (/fetch|network|Failed to/i.test(m)) return 'You seem to be offline. Check your connection';
+  if (/fetch|network|Failed to|Load failed/i.test(m)) return 'You seem to be offline. Check your connection';
+  if (/maximum allowed size|Payload too large|entity too large|\b413\b/i.test(m)) return 'That file is too big to upload. Songs can be up to 30 MB';
+  if (/quota|storage.*(full|limit)|exceeded/i.test(m)) return 'Song storage is full (the free 1 GB). Remove a few songs to add more';
+  if (/JWT expired|invalid JWT|not signed in/i.test(m)) return 'You were signed out. Log in again';
   return fallback || m;
 };
 
@@ -3635,150 +3785,13 @@ const cloudErr = (e, fallback) => {
    Used when the real Supabase details aren't filled in yet, so the whole
    app can be clicked through. Nothing is shared with anyone.
    ===================================================================== */
-const DEMO_KEY = 'humm-demo-db';
-function makeDemoBackend() {
-  let db; try { db = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) {}
-  db = db || { users: {}, profiles: {}, couples: {}, songs: {}, notes: {}, playlists: {}, playlist_songs: {}, session: null };
-  const blobs = {};
-  const save = () => { try { localStorage.setItem(DEMO_KEY, JSON.stringify(db)); } catch (e) {} };
-  const now = () => new Date().toISOString();
-  const nid = () => newId();
-  const me = () => db.session;
-  const coupleOf = u => Object.values(db.couples).find(c => c.a === u || c.b === u);
-  const inMine = (u, other) => { if (other === u) return true; const c = coupleOf(u); return !!(c && (c.a === other || c.b === other)); };
-  const visible = (t, r, u) => t === 'profiles' ? inMine(u, r.id) : t === 'couples' ? (r.a === u || r.b === u) : (() => { const c = coupleOf(u); return !!(c && r.couple_id === c.id); })();
-  const code = () => { let k; do { k = 'HUM-' + Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join(''); } while (Object.values(db.couples).some(c => c.invite_code === k)); return k; };
-  const chans = new Set();
-  const emit = (table, eventType, row, old) => setTimeout(() => chans.forEach(ch => ch._pg(table, eventType, row, old)), 30);
-  const ok = data => ({ data, error: null }), bad = m => ({ data: null, error: { message: m } });
-  const listeners = [];
-  const match = (r, eq) => eq.every(([k, v]) => String(r[k]) === String(v));
-  function q(t) {
-    const st = { eq: [], order: null, mode: 'select', single: null, v: null };
-    const run = async () => {
-      const u = me();
-      if (st.mode === 'select') {
-        let rows = Object.values(db[t]).filter(r => visible(t, r, u) && match(r, st.eq));
-        if (st.order) rows.sort((a, b) => (a[st.order[0]] > b[st.order[0]] ? 1 : -1) * (st.order[1] ? 1 : -1));
-        rows = JSON.parse(JSON.stringify(rows));
-        return st.single ? ok(rows[0] || null) : ok(rows);
-      }
-      if (st.mode === 'insert') {
-        for (let r of [].concat(st.v)) {
-          r = Object.assign({ id: nid(), created_at: now() }, r);
-          if (t === 'playlist_songs') { r.id = r.playlist_id + ':' + r.song_id; r.position = Date.now(); if (db[t][r.id]) return bad('duplicate'); }
-          db[t][r.id] = r; save(); if (t !== 'profiles') emit(t, 'INSERT', r);
-        }
-        return ok(null);
-      }
-      if (st.mode === 'upsert') { const r = st.v; db[t][r.id] = Object.assign(db[t][r.id] || { created_at: now() }, r); save(); return ok(null); }
-      if (st.mode === 'update') {
-        Object.values(db[t]).forEach(r => { if (match(r, st.eq) && visible(t, r, u)) { Object.assign(r, st.v); if (t !== 'profiles') emit(t, 'UPDATE', r); } });
-        save();
-        if (t === 'couples' && st.v.invite_name) demoPartnerJoins();
-        return ok(null);
-      }
-      if (st.mode === 'delete') {
-        Object.values(db[t]).forEach(r => { if (match(r, st.eq) && visible(t, r, u)) {
-          delete db[t][r.id]; emit(t, 'DELETE', null, { id: r.id, couple_id: r.couple_id });
-          if (t === 'playlists') Object.keys(db.playlist_songs).forEach(k => { if (db.playlist_songs[k].playlist_id === r.id) delete db.playlist_songs[k]; });
-          if (t === 'songs') Object.keys(db.playlist_songs).forEach(k => { if (db.playlist_songs[k].song_id === r.id) delete db.playlist_songs[k]; });
-        } });
-        save(); return ok(null);
-      }
-    };
-    const b = { select() { return b; }, eq(k, v) { st.eq.push([k, v]); return b; }, order(k, o) { st.order = [k, !(o && o.ascending === false)]; return b; },
-      maybeSingle() { st.single = 1; return b; }, single() { st.single = 1; return b; },
-      insert(v) { st.mode = 'insert'; st.v = v; return b; }, upsert(v) { st.mode = 'upsert'; st.v = v; return b; },
-      update(v) { st.mode = 'update'; st.v = v; return b; }, delete() { st.mode = 'delete'; return b; },
-      then(res, rej) { return run().then(res, rej); } };
-    return b;
-  }
-  /* in preview, the person you invite "joins" a few seconds later so you can see the connected screens */
-  let joinT;
-  function demoPartnerJoins() {
-    clearTimeout(joinT);
-    joinT = setTimeout(() => {
-      const c = coupleOf(me()); if (!c || c.b || !c.invite_name) return;
-      const pid = nid();
-      db.users[pid] = { id: pid, email: 'preview-partner@humm', pass: null };
-      db.profiles[pid] = { id: pid, name: c.invite_name, city: 'Bengaluru', lat: 12.9716, lon: 77.5946, tz: 'Asia/Kolkata', created_at: now() };
-      c.b = pid; save(); emit('couples', 'UPDATE', c);
-    }, 4000);
-  }
-  const user = u => u ? { id: u.id, email: u.email, user_metadata: u.meta || {} } : null;
-  return {
-    demo: true,
-    auth: {
-      async getSession() { const u = db.users[me()]; return { data: { session: u ? { user: user(u) } : null } }; },
-      onAuthStateChange(f) { listeners.push(f); return { data: { subscription: { unsubscribe() {} } } }; },
-      async signUp({ email, password, options }) {
-        if (Object.values(db.users).some(x => x.email === email)) return { data: {}, error: { message: 'User already registered' } };
-        const id = nid(); db.users[id] = { id, email, pass: password, meta: options && options.data }; db.session = id; save();
-        return { data: { user: user(db.users[id]), session: {} }, error: null };
-      },
-      async signInWithPassword({ email, password }) {
-        const u = Object.values(db.users).find(x => x.email === email && x.pass === password);
-        if (!u) return { data: {}, error: { message: 'Invalid login credentials' } };
-        db.session = u.id; save(); return { data: { user: user(u), session: {} }, error: null };
-      },
-      async signOut() { db.session = null; save(); return { error: null }; },
-      async resetPasswordForEmail() { return { data: {}, error: null }; },
-      async updateUser({ password }) { const u = db.users[me()]; if (u) { u.pass = password; save(); } return { data: { user: user(u) }, error: null }; }
-    },
-    from: q,
-    async rpc(fn, a) {
-      const u = me(); a = a || {};
-      if (fn === 'invite_info') { const c = Object.values(db.couples).find(x => x.invite_code === (a.code || '').toUpperCase()); const p = c && db.profiles[c.a]; return ok(c ? [{ inviter_name: p && p.name, inviter_city: p && p.city, open: !c.b }] : []); }
-      if (!u) return bad('not signed in');
-      if (fn === 'ensure_couple') { let c = coupleOf(u); if (!c) { c = { id: nid(), a: u, b: null, invite_code: code(), invite_name: null, invite_contact: null, created_at: now() }; db.couples[c.id] = c; save(); } return ok(JSON.parse(JSON.stringify(c))); }
-      if (fn === 'join_couple') {
-        const c = Object.values(db.couples).find(x => x.invite_code === (a.code || '').toUpperCase());
-        if (!c) return bad('invite_not_found'); if (c.a === u) return bad('own_invite'); if (c.b && c.b !== u) return bad('invite_used');
-        const mine = Object.values(db.couples).find(x => x.a === u && x.id !== c.id);
-        if (mine) { ['songs', 'notes', 'playlists', 'playlist_songs'].forEach(t => Object.values(db[t]).forEach(r => { if (r.couple_id === mine.id) r.couple_id = c.id; })); delete db.couples[mine.id]; }
-        c.b = u; save(); emit('couples', 'UPDATE', c); return ok(c);
-      }
-      if (fn === 'set_nickname') { const c = coupleOf(u); if (c) { c[c.a === u ? 'nick_a' : 'nick_b'] = (a.nick || '').trim().slice(0, 40) || null; save(); } return ok(null); }
-      if (fn === 'delete_my_account') {
-        const c = coupleOf(u);
-        if (c) { ['songs', 'notes', 'playlists', 'playlist_songs'].forEach(t => Object.keys(db[t]).forEach(k => { if (db[t][k].couple_id === c.id) delete db[t][k]; })); delete db.couples[c.id]; }
-        delete db.profiles[u]; delete db.users[u]; db.session = null; save(); return ok(null);
-      }
-      return bad('unknown');
-    },
-    storage: { from() { return {
-      async upload(path, file) { blobs[path] = URL.createObjectURL(file); try { await IDB.put({ id: 'demo:' + path, audio: file }); } catch (e) {} return ok({ path }); },
-      async createSignedUrls(paths) {
-        const out = [];
-        for (const p of paths) {
-          if (!blobs[p]) { try { const all = await IDB.all(); const hit = (all || []).find(r => r.id === 'demo:' + p); if (hit) blobs[p] = URL.createObjectURL(hit.audio); } catch (e) {} }
-          out.push({ path: p, signedUrl: blobs[p] || null });
-        }
-        return ok(out);
-      },
-      async list(prefix) { return ok(Object.keys(blobs).filter(k => k.startsWith(prefix + '/')).map(k => ({ name: k.slice(prefix.length + 1) }))); },
-      async remove(paths) { paths.forEach(p => { delete blobs[p]; IDB.del('demo:' + p).catch(() => {}); }); return ok(null); }
-    }; } },
-    channel() {
-      const ch = { binds: [], state: {},
-        on(type, filter, cb) { this.binds.push({ type, filter, cb }); return this; },
-        subscribe(cb) { chans.add(this); setTimeout(() => cb && cb('SUBSCRIBED'), 10); return this; },
-        track() { return Promise.resolve(); }, send() { return Promise.resolve(); }, presenceState() { return {}; },
-        _pg(table, eventType, row, old) { this.binds.filter(b => b.type === 'postgres_changes' && b.filter.table === table).forEach(b => b.cb({ eventType, new: row || {}, old: old || {} })); } };
-      return ch;
-    },
-    removeChannel(ch) { chans.delete(ch); }
-  };
-}
 
 /* ---------- start ---------- */
 async function cloudStart() {
   if (fromUrl && fromUrl.join) setPending(fromUrl.join);
   sharedIn = /[?&]shared=1/.test(location.search) || sharedIn;
   const configured = SUPABASE_URL.startsWith('https://');
-  const lib = window.__SB_MOCK || (configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'humm-auth' } })
-    : !configured ? makeDemoBackend() : null);   // no server set up yet: preview everything on this phone
+  const lib = window.__SB_MOCK || (configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'humm-auth' } }) : null);
   if (!lib) { OB.step = 'nocloud'; render(); return; }
   CLOUD.sb = lib;
   lib.auth.onAuthStateChange((ev, session) => {
@@ -3795,7 +3808,7 @@ async function routeSignedOut() {
   CLOUD.user = null;
   const code = pendingJoin();
   if (code) { await loadInviteInfo(code); OB.step = 'invited'; }
-  else if (!OB.step || !['welcome', 'signup', 'login', 'forgot', 'join'].includes(OB.step)) OB.step = 'welcome';
+  else if (!OB.step || !['welcome', 'signup', 'login', 'forgot', 'join', 'email', 'code'].includes(OB.step)) OB.step = 'welcome';
   render();
 }
 async function loadInviteInfo(code) {
@@ -3836,7 +3849,6 @@ async function afterSignIn(user, quiet) {
 }
 function enterApp() {
   markOnboarded();
-  if (CLOUD.sb && CLOUD.sb.demo && !window.__demoSaid) { window.__demoSaid = true; setTimeout(() => flash('Preview mode · everything stays on this phone'), 600); }
   setTimeout(takeSharedSong, 300);
   setTimeout(ensurePush, 1200);
   setTimeout(refreshLocations, 2000);
@@ -3870,7 +3882,7 @@ function syncAcct() {
   const me = CLOUD.me || {}, c = CLOUD.couple || {}, p = CLOUD.partner;
   const a = { me: { id: me.id, name: me.name || '', email: CLOUD.user && CLOUD.user.email, loc: me.lat != null ? { lat: me.lat, lon: me.lon, city: me.city || '' } : null }, solo: true };
   const nick = c.a && c.a === me.id ? (c.nick_a || c.invite_name) : c.nick_b;   // what YOU call them wins over their own name
-  if (p) a.partner = { name: (nick && nick.trim()) || p.name || 'your person', own: p.name || '', nick: nick || '', accepted: true, real: !(CLOUD.sb && CLOUD.sb.demo), city: p.city || '', lat: p.lat, lon: p.lon, tz: p.tz || '', code: c.invite_code };
+  if (p) a.partner = { name: (nick && nick.trim()) || p.name || 'your person', own: p.name || '', nick: nick || '', accepted: true, real: true, city: p.city || '', lat: p.lat, lon: p.lon, tz: p.tz || '', code: c.invite_code };
   else if (c.invite_name) a.partner = { name: c.invite_name, contact: c.invite_contact || '', code: c.invite_code, accepted: false };
   a.code = c.invite_code;
   acct.save(a); OB.acc = a; applyAccount(a);
@@ -4462,7 +4474,7 @@ function gInviteCard() {
     <span class="g-inv-ico">${gDoodle(30)}</span>
     <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${esc(P.name)} wants to play Draw & guess</div><div class="muted ell" style="font-size:12px">${esc(S.gInvite.cat)}</div></div>
     <button class="press join-btn" data-act="gaccept">Play</button>
-    <button class="press" data-act="gdecline" aria-label="Not now" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#8A90A0">${I.x}</button>
+    <button class="press" data-act="gdecline" aria-label="Not now" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#6B6B76">${I.x}</button>
   </div>`;
 }
 function gScoreBar() {
@@ -4969,7 +4981,7 @@ function yttInviteCard() {
     <span class="g-inv-ico ytt-card-art">${YTT_NOTE}</span>
     <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${esc(P.name)} is playing a song</div><div class="muted ell" style="font-size:12px">${esc(S.yttInvite.title || '')}</div></div>
     <button class="press join-btn" data-act="yttjoin">Join</button>
-    <button class="press" data-act="yttnojoin" aria-label="Not now" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#8A90A0">${I.x}</button>
+    <button class="press" data-act="yttnojoin" aria-label="Not now" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#6B6B76">${I.x}</button>
   </div>`;
 }
 function yttUI(light) {   // progress + times without redrawing the whole screen
@@ -5032,7 +5044,7 @@ function yttView() {
 /* ---------- app updates: notice a new version on the server and offer a one-tap update ----------
    No version numbers to remember: we compare the app file on the server with the one that's running. */
 const UPD = { base: null, busy: false, seen: null };
-var BUILD = '2026-11-20T19:01:51+05:30';   // stamped every time a new version is made
+var BUILD = '2026-12-01T23:39:13+05:30';   // stamped every time a new version is made
 function buildLabel() { return (() => { const d = new Date(BUILD); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); })(); }
 async function appFingerprint() {
   const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' });
@@ -5109,7 +5121,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 /* ---------- phone notifications that arrive even when humm.. is closed (web push) ----------
    The phone subscribes once; a small Supabase function ("notify") sends the ping to the other person's phones. */
 const VAPID_PUBLIC = 'BLUZ5E_Hp_pRoXmdUXxflCr6KxWoOtCOxHZt_ZaosBINrCtd6MZ-YLODK-t9UQ5gJvbA-2dMw1ApEd7mwf-kmXk';
-const realCloud = () => cloudOn() && CLOUD.sb && !CLOUD.sb.demo && !!CLOUD.sb.functions;
+const realCloud = () => cloudOn() && CLOUD.sb && !!CLOUD.sb.functions;
 const b64uBytes = b => { const s = atob((b + '==='.slice((b.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
 async function ensurePush() {
   if (!realCloud() || !uid() || !('serviceWorker' in navigator) || !('PushManager' in window) || !canNotify() || Notification.permission !== 'granted') return;
@@ -5506,7 +5518,7 @@ function plSheets() {
       <div class="pick-list">
         <button class="press pick-row" data-act="plnew" data-song="${S.addTo}"><span class="pl-art empty" style="width:42px;height:42px">${I.plus(18)}</span><span class="find-tx"><b>New playlist</b><span>with this song in it</span></span></button>
         ${PL.map(p => { const on = p.songs.includes(S.addTo); return `<button class="press pick-row ${on ? 'on' : ''}" data-act="pltoggle" data-pl="${p.id}" data-id="${S.addTo}" aria-pressed="${on}">
-          ${coverMosaic(plSongs(p.id), 42)}<span class="find-tx"><b class="ell">${esc(p.name)}</b><span>${plSongs(p.id).length} songs</span></span><span class="pick-check">${on ? svg(14, '<path d="m5 12.5 4.5 4.5L19 7.5"/>', 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"') : ''}</span></button>`; }).join('')}
+          ${coverMosaic(plSongs(p.id), 42)}<span class="find-tx"><b class="ell">${esc(p.name)}</b><span>${plural(plSongs(p.id).length, 'song')}</span></span><span class="pick-check">${on ? svg(14, '<path d="m5 12.5 4.5 4.5L19 7.5"/>', 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"') : ''}</span></button>`; }).join('')}
       </div>`);
   }
   return '';
@@ -5569,6 +5581,1222 @@ setInterval(() => {
   }
   updateProgress();
 }, 1000);
+
+
+/* =====================================================================
+   v17 · built for real use: connection states + a send-later outbox,
+   sign in with an email code, favourites / history / live chat synced
+   between both phones, phone notifications from humm..'s own server,
+   partner drop-offs, storage meter, and springy motion everywhere.
+   ===================================================================== */
+
+/* ---------- features that need the v17 database update: if it hasn't been run yet, fall back quietly ---------- */
+const FEAT = { favorites: true, plays: true, chat: true, couple_state: true, storage_used: true, rtExtras: true };
+const isMissing = e => { const m = ((e && (e.message || '')) || '') + ' ' + ((e && e.code) || ''); return /42P01|42883|PGRST20[0-9]|does not exist|schema cache|Could not find the (table|function)/i.test(m); };
+const isOffline = e => !navigator.onLine || /fetch|network|Failed to|Load failed|NetworkError|timed? ?out|ECONN|ENOTFOUND/i.test(((e && (e.message || e)) || '') + '');
+const nowIso = () => new Date().toISOString();
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+
+/* =====================================================================
+   1. CONNECTION: offline bar, reconnecting, back online, outbox
+   ===================================================================== */
+const NET = { online: navigator.onLine !== false, rt: true, rtBadSince: 0, back: 0, flushing: false, syncing: false, hiddenAt: 0 };
+const OBX_KEY = () => 'humm-outbox-' + (uid() || 'x');
+let OUTBOX = [];
+function obxLoad() { try { OUTBOX = JSON.parse(localStorage.getItem(OBX_KEY()) || '[]'); } catch (e) { OUTBOX = []; } }
+function obxSave() { try { localStorage.setItem(OBX_KEY(), JSON.stringify(OUTBOX.slice(-300))); } catch (e) {} }
+function obxAdd(op) { OUTBOX = OUTBOX.filter(o => o.key !== op.key); OUTBOX.push(op); obxSave(); paintNet(); }
+const OBX_RUN = {
+  note: o => CLOUD.sb.from('notes').insert(o.row),
+  chat: o => CLOUD.sb.from('chat').insert(o.row),
+  fav: o => CLOUD.sb.from('favorites').upsert(o.row, { onConflict: 'user_id,ref' }),
+  unfav: o => CLOUD.sb.from('favorites').delete().eq('user_id', uid()).eq('ref', o.ref),
+  play: o => CLOUD.sb.from('plays').insert(o.row)
+};
+async function flushOutbox() {
+  if (NET.flushing || !OUTBOX.length || !cloudOn() || !uid() || !NET.online) return;
+  NET.flushing = true; let notes = 0;
+  try {
+    for (const o of OUTBOX.slice()) {
+      let r; try { r = await OBX_RUN[o.kind](o); } catch (e) { r = { error: e }; }
+      if (r && r.error && isOffline(r.error)) break;                 // still no connection: keep the rest for later
+      OUTBOX = OUTBOX.filter(x => x !== o); obxSave();
+      const ok = !r || !r.error || /duplicate/i.test(r.error.message || '');
+      if (ok && o.kind === 'note') { notes++; pushPartner('note', { id: o.row.id }); markNoteSent(o.row.id); }
+      if (ok && o.kind === 'chat') { pushPartner('chat', { id: o.row.id }, 60000); const c = CHAT.list.find(x => x.id === o.row.id); if (c) c.pending = false; }
+      if (!ok && o.kind === 'note') { dropNote(o.row.id); flash('One note couldn’t be sent: ' + cloudErr(r.error, 'try writing it again')); }
+    }
+  } finally { NET.flushing = false; paintNet(); paintChat(); }
+  if (notes) flash(notes === 1 ? `Your note reached ${P.name}` : `${notes} notes reached ${P.name}`, true);
+}
+function markNoteSent(id) { const n = S.messages.find(x => x.id === id) || Object.values(S.notes).flat().find(x => x.id === id); if (n) n.pending = false; }
+function dropNote(id) { S.messages = S.messages.filter(x => x.id !== id); Object.keys(S.notes).forEach(k => S.notes[k] = S.notes[k].filter(x => x.id !== id)); softRender(); }
+function reapplyOutbox() {
+  OUTBOX.forEach(o => {
+    if (o.kind === 'note') { const l = addNoteRow(Object.assign({ created_at: o.at || nowIso() }, o.row)); const n = l && l.find(x => x.id === o.row.id); if (n) n.pending = true; }
+    if (o.kind === 'chat') chatAdd(Object.assign({ created_at: o.at || nowIso(), pending: true }, o.row));
+    if (o.kind === 'fav' && !FAV.rows.some(r => r.ref === o.row.ref && r.user_id === uid())) FAV.rows.unshift(Object.assign({ created_at: o.at || nowIso() }, o.row));
+    if (o.kind === 'unfav') FAV.rows = FAV.rows.filter(r => !(r.ref === o.ref && r.user_id === uid()));
+  });
+}
+
+function netState() {
+  if (!NET.online) return 'off';
+  if (!onboarding() && cloudOn() && CLOUD.couple && !NET.rt) return 'rt';
+  if (NET.back && Date.now() - NET.back < 2600) return 'back';
+  return '';
+}
+function netBarHTML() {
+  const st = netState(); if (!st) return '';
+  const ico = st === 'back' ? svg(15, '<path d="m5 12.5 4.5 4.5L19 7"/>', 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"')
+    : st === 'rt' ? '<span class="net-spin" aria-hidden="true"></span>'
+    : svg(15, '<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/><circle cx="12" cy="19" r="1" fill="currentColor"/>', 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"');
+  const text = st === 'off' ? (OUTBOX.length ? `Offline · ${plural(OUTBOX.length, 'thing')} to send` : 'Offline · notes send when you’re back') : st === 'rt' ? 'Reconnecting…' : 'Back online · all caught up';
+  return `<div class="net-bar ${st}" role="status" aria-live="polite">${ico}<span class="ell">${text}</span></div>`;
+}
+function paintNet() {
+  const old = app.querySelector('.net-bar'), html = netBarHTML();
+  if (!html) { if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 300); } app.classList.remove('net-shown'); return; }
+  if (old && old.outerHTML === html) return;
+  if (old) old.remove();
+  app.insertAdjacentHTML('beforeend', html);
+  app.classList.add('net-shown');
+}
+window.addEventListener('offline', () => { NET.online = false; paintNet(); softRender(); });
+window.addEventListener('online', () => { NET.online = true; onBackOnline(); });
+async function onBackOnline() {
+  NET.back = Date.now(); paintNet(); setTimeout(paintNet, 2700);
+  if (onboarding() && OB.step === 'nocloud') return cloudStart();
+  if (!cloudOn() || !uid() || !CLOUD.couple) return;
+  await flushOutbox();
+  await resyncAll();
+}
+/* pick up everything that changed while this phone was away */
+async function resyncAll() {
+  if (NET.syncing || !cloudOn() || !uid() || !CLOUD.couple) return;
+  NET.syncing = true;
+  try {
+    const { data: me } = await CLOUD.sb.from('profiles').select('*').eq('id', uid()).maybeSingle();
+    if (me) CLOUD.me = me;
+    await Promise.allSettled([loadLibrary(), loadNotes()]);
+    await Promise.allSettled([loadPlaylists(), loadFavs(), loadPlays(), loadChat(), loadYttState()]);
+    if (CLOUD.partner && CLOUD.partner.id) { const { data: p } = await CLOUD.sb.from('profiles').select('*').eq('id', CLOUD.partner.id).maybeSingle(); if (p) CLOUD.partner = p; }
+    reapplyOutbox(); syncAcct();
+    if (!CLOUD.chan || (CLOUD.chan.state && CLOUD.chan.state !== 'joined')) subscribe();
+    trackMe();
+  } catch (e) {} finally { NET.syncing = false; softRender(); }
+}
+/* the live connection: notice when it drops, rejoin when it doesn't come back by itself */
+setInterval(() => {
+  if (!CLOUD.chan || onboarding()) return;
+  const st = CLOUD.chan.state, ok = !st || st === 'joined';
+  if (ok) { NET.rtBadSince = 0; if (!NET.rt) { NET.rt = true; onBackOnline(); } return; }
+  if (!NET.rtBadSince) NET.rtBadSince = Date.now();
+  const bad = Date.now() - NET.rtBadSince;
+  if (bad > 5000 && NET.rt) { NET.rt = false; paintNet(); }
+  if (NET.online && bad > 14000) { NET.rtBadSince = Date.now() - 6000; try { subscribe(); } catch (e) {} }
+}, 2500);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { NET.hiddenAt = Date.now(); return; }
+  NET.online = navigator.onLine !== false;
+  if (NET.hiddenAt && Date.now() - NET.hiddenAt > 30000 && !onboarding()) { flushOutbox(); resyncAll(); }
+  paintNet();
+});
+/* actions that can't work without the internet say why, instead of failing silently */
+const NEEDS_NET = {
+  addsong: 'Uploading needs the internet', pickmp3: 'Adding songs needs the internet', appinvite: 'Sending an invite needs the internet', obinvite: 'Sending an invite needs the internet',
+  ginvite: 'Draw & guess needs you both online', gopen: 'Draw & guess needs you both online', gaccept: 'Draw & guess needs you both online',
+  yttsearch: 'Search needs the internet', yttidea: 'Search needs the internet', yttopen: 'Listening online needs the internet', yttjoin: 'Listening online needs the internet',
+  playfor: 'Listening together needs the internet', join: 'Listening together needs the internet', bannerjoin: 'Listening together needs the internet', opensession: 'Listening together needs the internet',
+  renamesave: 'Renaming needs the internet', deleteacctyes: 'Deleting your account needs the internet', relocate: 'Updating your location needs the internet',
+  obsendcode: 'Getting a code needs the internet', obverify: 'Checking your code needs the internet', obresendcode: 'Getting a code needs the internet',
+  oblogin: 'Logging in needs the internet', obsignup: 'Creating an account needs the internet', objoin: 'Checking an invite needs the internet', editnamesave: 'Changing your name needs the internet',
+  thinking: '“Thinking of you” needs the internet', checkupdate: 'Checking for updates needs the internet'
+};
+app.addEventListener('click', e => {
+  if (NET.online) return;
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const why = NEEDS_NET[b.dataset.act]; if (!why) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope');
+  flash(why + '. You’re offline right now');
+}, true);
+
+/* notes: never lost. Offline (or the send fails on the way) → kept and sent the moment you're back */
+postNote = async function (text, songId, re) {
+  if (!CLOUD.couple) { flash('You’re not connected to your person yet'); return false; }
+  const row = { id: newId(), couple_id: CLOUD.couple.id, author: uid(), song_id: songId || null, body: text.slice(0, 500), re: re ? re.slice(0, 500) : null };
+  const at = nowIso(), list = addNoteRow(Object.assign({ created_at: at }, row)), mine = list && list.find(x => x.id === row.id);
+  const later = () => { if (mine) mine.pending = true; obxAdd({ kind: 'note', key: row.id, row, at }); flash(`Saved · it reaches ${P.name} when you’re back online`, true); return true; };
+  if (!NET.online) return later();
+  const r = await CLOUD.sb.from('notes').insert(row);
+  if (r.error) {
+    if (isOffline(r.error)) return later();
+    dropNote(row.id); flash(cloudErr(r.error, 'Couldn’t send. Try again')); return false;
+  }
+  pushPartner('note', { id: row.id });
+  return true;
+};
+const _rowToNote0 = rowToNote;
+rowToNote = function (r) { const n = _rowToNote0(r); if (r.pending) n.pending = true; return n; };
+
+/* =====================================================================
+   2. SIGN IN WITH AN EMAIL CODE (the same email also has a one-tap link)
+   ===================================================================== */
+const authErr = e => {
+  const m = ((e && (e.message || e)) || '') + '';
+  const wait = /after (\d+) seconds?/i.exec(m);
+  if (wait) return `Wait ${wait[1]} seconds before asking for another code`;
+  if (/expired|invalid.*(otp|token)|token.*(expired|invalid)|otp_expired/i.test(m)) return 'That code didn’t work. Check the 6 digits, or get a new code';
+  if (/email rate limit|over_email_send_rate_limit/i.test(m)) return 'Too many emails sent right now. Try again in a few minutes, or log in with your password';
+  if (/signups? not allowed|Signups not allowed/i.test(m)) return 'New accounts are turned off on the server right now';
+  if (/invalid format|validate email|invalid email/i.test(m)) return 'That email doesn’t look right';
+  if (/Error sending|sending (magic link|confirmation) email|smtp/i.test(m)) return 'We couldn’t send the email just now. Try again in a minute';
+  return cloudErr(e, 'Something went wrong. Try again');
+};
+let codeTick = null;
+function startCodeTick() {
+  clearInterval(codeTick);
+  codeTick = setInterval(() => {
+    const b = app.querySelector('[data-act="obresendcode"]');
+    if (!b || OB.step !== 'code') { clearInterval(codeTick); return; }
+    const left = Math.ceil(((OB.codeWait || 0) - Date.now()) / 1000);
+    b.disabled = left > 0;
+    b.innerHTML = left > 0 ? `Send a new code in ${left}s` : 'Didn’t get it? <b>Send a new code</b>';
+    if (left <= 0) clearInterval(codeTick);
+  }, 500);
+}
+async function obSendCode(resend) {
+  const email = (resend ? OB.form.email || '' : obVal('obEmail')).trim().toLowerCase();
+  OB.form.email = email;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { OB.err = 'That email doesn’t look right'; return render(); }
+  if (!NET.online) { OB.err = 'You’re offline. Connect to the internet to get your code'; return render(); }
+  if (!cloudOn()) { OB.err = 'Can’t reach humm.. right now. Try again in a moment'; return render(); }
+  if (resend && OB.codeWait && Date.now() < OB.codeWait) return;
+  OB.busy = true; OB.err = ''; render();
+  let error = null;
+  try { ({ error } = await CLOUD.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: APP_URL(), data: OB.form.name ? { name: OB.form.name } : undefined } })); }
+  catch (e) { error = e; }
+  OB.busy = false;
+  if (error) {
+    const s = /after (\d+) seconds?/i.exec(error.message || '');
+    if (s) { OB.codeWait = Date.now() + (+s[1]) * 1000; if (OB.codeSentTo === email && !resend) { OB.step = 'code'; OB.err = ''; render(); startCodeTick(); return; } }
+    OB.err = authErr(error); render(); return;
+  }
+  OB.codeSentTo = email; OB.codeWait = Date.now() + 45000; OB.otp = '';
+  OB.step = 'code'; OB.err = ''; render(); startCodeTick();
+  if (resend) flash('New code sent · check your inbox', true);
+  setTimeout(() => { const i = document.getElementById('obOtp'); if (i) i.focus(); }, 380);
+}
+async function obVerify(code) {
+  code = String(code != null ? code : (OB.otp || '')).replace(/\D/g, '');
+  if (code.length < 6) { OB.err = 'Enter all 6 digits from the email'; return render(); }
+  if (OB.busy) return;
+  OB.busy = true; OB.err = ''; paintOtp();
+  let data = null, error = null;
+  try { ({ data, error } = await CLOUD.sb.auth.verifyOtp({ email: OB.form.email, token: code, type: 'email' })); } catch (e) { error = e; }
+  OB.busy = false;
+  if (error || !data || !data.user) {
+    OB.otp = ''; OB.err = authErr(error || 'invalid token'); render();
+    const w = app.querySelector('.otp-wrap'); if (w) { w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
+    setTimeout(() => { const i = document.getElementById('obOtp'); if (i) i.focus(); }, 60);
+    return;
+  }
+  const prev = acct.load(); if (!prev || !prev.me || prev.me.email !== OB.form.email) wipeLocalData();
+  CLOUD.user = data.user;
+  await afterSignIn(data.user);
+}
+function paintOtp() {
+  const v = OB.otp || '', boxes = app.querySelectorAll('.otp-box');
+  boxes.forEach((b, i) => { const ch = v[i] || ''; if (b.textContent !== ch) { b.textContent = ch; if (ch) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } b.classList.toggle('cur', i === Math.min(v.length, 5) && !OB.busy); b.classList.toggle('full', !!ch); });
+  const w = app.querySelector('.otp-wrap'); if (w) w.classList.toggle('busy', !!OB.busy);
+  const btn = app.querySelector('[data-act="obverify"]'); if (btn) { btn.disabled = !!OB.busy || v.length < 6; btn.textContent = OB.busy ? 'Checking…' : 'Continue'; }
+}
+async function obSaveName() {
+  const name = obVal('obName').replace(/\s+/g, ' ').slice(0, 40);
+  OB.form.name = name;
+  if (!name) { OB.err = 'Tell us your name first'; return render(); }
+  OB.busy = true; render();
+  try {
+    await CLOUD.sb.from('profiles').upsert({ id: uid(), name });
+    CLOUD.sb.auth.updateUser({ data: { name } }).catch(() => {});
+  } catch (e) {}
+  OB.busy = false; OB.nameDone = true;
+  await afterSignIn(CLOUD.user);
+}
+const mailDoodle = `<svg class="mail-doodle" width="104" height="84" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="letter"><rect x="34" y="18" width="52" height="40" rx="4" fill="#fff"/><path d="M42 30h30M42 37h36M42 44h22" stroke-width="1.3"/><path d="M76 44c1.6-2.6 5.4-1.2 4.4 1.6-.7 2-4.4 4-4.4 4s-3.7-2-4.4-4c-1-2.8 2.8-4.2 4.4-1.6z" style="fill:#E04A6A;stroke:#E04A6A" stroke-width="1"/></g>
+  <path d="M18 40v40a5 5 0 0 0 5 5h74a5 5 0 0 0 5-5V40" fill="#fff"/><path d="M18 40l42 28 42-28"/><path d="M18 85l32-24M102 85 70 61"/><path class="flap" d="M18 40l42-26 42 26" fill="#fff"/></svg>`;
+
+/* phone numbers for invites: a country code (India by default) and a check that the number is real-looking */
+const CC = [
+  ['+91', 'IN', 'India', [10]], ['+1', 'US', 'US / Canada', [10]], ['+44', 'GB', 'UK', [10]], ['+971', 'AE', 'UAE', [9]], ['+61', 'AU', 'Australia', [9]],
+  ['+65', 'SG', 'Singapore', [8]], ['+49', 'DE', 'Germany', [10, 11]], ['+33', 'FR', 'France', [9]], ['+966', 'SA', 'Saudi Arabia', [9]], ['+974', 'QA', 'Qatar', [8]],
+  ['+977', 'NP', 'Nepal', [10]], ['+880', 'BD', 'Bangladesh', [10]], ['+94', 'LK', 'Sri Lanka', [9]], ['+92', 'PK', 'Pakistan', [10]], ['+64', 'NZ', 'New Zealand', [8, 9, 10]],
+  ['+353', 'IE', 'Ireland', [9]], ['+31', 'NL', 'Netherlands', [9]], ['+39', 'IT', 'Italy', [9, 10]], ['+34', 'ES', 'Spain', [9]], ['+81', 'JP', 'Japan', [10]], ['+60', 'MY', 'Malaysia', [9, 10]]
+];
+const flagOf = iso => iso.replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+function checkContact(cc, raw, mode) {
+  raw = String(raw || '').trim();
+  if (mode === 'email' || (/@/.test(raw) && !/^\+?[\d\s()-]+$/.test(raw))) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw) ? { ok: raw.toLowerCase() } : { err: raw ? 'That email doesn’t look right' : 'Add their email' };
+  }
+  if (!raw) return { err: 'Add their WhatsApp number' };
+  let d = raw.replace(/\D/g, '');
+  if (raw.startsWith('+') || raw.startsWith('00')) {      // they typed a full international number themselves
+    if (raw.startsWith('00')) d = d.slice(2);
+    const hit = CC.slice().sort((a, b) => b[0].length - a[0].length).find(c => d.startsWith(c[0].slice(1)));
+    if (hit) { const rest = d.slice(hit[0].length - 1); if (!hit[3].includes(rest.length)) return { err: `${hit[2]} numbers have ${hit[3].join(' or ')} digits after ${hit[0]}` }; return { ok: hit[0] + rest }; }
+    return d.length >= 8 && d.length <= 15 ? { ok: '+' + d } : { err: 'That number looks too short or too long' };
+  }
+  const c = CC.find(x => x[0] === cc) || CC[0], code = c[0].slice(1);
+  if (d.startsWith(code) && !c[3].includes(d.length) && c[3].includes(d.length - code.length)) d = d.slice(code.length);
+  d = d.replace(/^0+/, '');
+  if (!c[3].includes(d.length)) return { err: `${c[2]} mobile numbers have ${c[3].join(' or ')} digits. This one has ${d.length}` };
+  if (c[0] === '+91' && !/^[6-9]/.test(d)) return { err: 'Indian mobile numbers start with 6, 7, 8 or 9' };
+  return { ok: c[0] + d };
+}
+const prettyPhone = v => /^\+91\d{10}$/.test(v) ? `+91 ${v.slice(3, 8)} ${v.slice(8)}` : v;
+function phoneField(id) {
+  const f = OB.form || {}, mode = f.cmode || 'phone', cc = f.cc || '+91';
+  const errKey = id === 'obPContact' ? 'obCErr' : 'invCErr', err = f[errKey];
+  if (mode === 'email') return `<div class="ob-field ph-field"><label for="${id}"><span>Their email</span></label>
+    <input id="${id}" type="email" inputmode="email" placeholder="them@example.com" value="${esc(f.pcontact || '')}" autocomplete="off" maxlength="120" aria-invalid="${!!err}">
+    ${err ? `<small class="field-err" role="alert">${esc(err)}</small>` : ''}
+    <button type="button" class="press ph-switch" data-act="cmode" data-v="phone">Send on WhatsApp instead</button></div>`;
+  return `<div class="ob-field ph-field"><label for="${id}"><span>Their WhatsApp number</span></label>
+    <div class="ph-wrap ${err ? 'bad' : ''}">
+      <label class="ph-cc"><span class="sr-only">Country code</span><select id="${id}CC" aria-label="Country code">${CC.map(c => `<option value="${c[0]}" ${c[0] === cc ? 'selected' : ''}>${flagOf(c[1])} ${c[0]}</option>`).join('')}</select><b>${flagOf((CC.find(c => c[0] === cc) || CC[0])[1])} ${esc(cc)}</b></label>
+      <input id="${id}" type="tel" inputmode="tel" placeholder="${cc === '+91' ? '98765 43210' : 'mobile number'}" value="${esc(f.pcontact || '')}" autocomplete="off" maxlength="20" aria-invalid="${!!err}">
+    </div>
+    ${err ? `<small class="field-err" role="alert">${esc(err)}</small>` : ''}
+    <button type="button" class="press ph-switch" data-act="cmode" data-v="email">Send by email instead</button></div>`;
+}
+function readContact(id) {
+  const f = OB.form = OB.form || {};
+  f.pcontact = ((document.getElementById(id) || {}).value || '').trim();
+  const sel = document.getElementById(id + 'CC'); if (sel) f.cc = sel.value;
+  return checkContact(f.cc || '+91', f.pcontact, f.cmode);
+}
+
+/* onboarding screens: email → code → (name, first time only); invite with a real number check; a broken invite link says so */
+const _onboardView0 = onboardView;
+onboardView = function () {
+  const f = OB.form, err = OB.err ? `<div class="ob-err" role="alert">${esc(OB.err)}</div>` : '';
+  if (OB.step === 'email') return `<div class="ob">
+      ${obBack(OB.invite && pendingJoin() ? 'invited' : 'welcome')}
+      <h1 class="ob-h">What’s your email?</h1>
+      <p class="ob-p left">We’ll email you a 6-digit code. No password to remember, and it works for new and existing accounts.</p>
+      <div class="ob-form">
+        ${field('obEmail', 'Email', 'email', 'you@example.com', f.email, 'email')}
+        ${err}
+      </div>
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="obsendcode" ${OB.busy ? 'disabled' : ''}>${OB.busy ? '<span class="dlg-spin"></span> Sending your code…' : 'Send my code'}</button>
+        <button class="press ob-link" data-act="ob" data-to="login">Use a password instead</button>
+      </div>
+    </div>`;
+  if (OB.step === 'code') { const v = OB.otp || '', left = Math.ceil(((OB.codeWait || 0) - Date.now()) / 1000);
+    return `<div class="ob">
+      ${obBack('email')}
+      <div class="code-doodle" style="color:var(--ink)">${mailDoodle}</div>
+      <h1 class="ob-h">Check your inbox</h1>
+      <p class="ob-p left">Type the 6-digit code we sent to <b style="color:var(--ink);overflow-wrap:anywhere">${esc(f.email || '')}</b>, or tap the link in that email. Peek in spam if it’s not there.</p>
+      <div class="otp-wrap ${OB.busy ? 'busy' : ''}">
+        <input id="obOtp" class="otp-in" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" value="${esc(v)}" aria-label="6-digit code" ${OB.busy ? 'disabled' : ''}>
+        <div class="otp-boxes" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => `<span class="otp-box ${v[i] ? 'full' : ''} ${i === Math.min(v.length, 5) ? 'cur' : ''}">${esc(v[i] || '')}</span>`).join('')}</div>
+      </div>
+      ${err}
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="obverify" ${OB.busy || v.length < 6 ? 'disabled' : ''}>${OB.busy ? 'Checking…' : 'Continue'}</button>
+        <button class="press ob-link" data-act="obresendcode" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Send a new code in ${left}s` : 'Didn’t get it? <b>Send a new code</b>'}</button>
+        <button class="press ob-link" data-act="ob" data-to="email" style="margin-top:0">Wrong email? <b>Change it</b></button>
+      </div>
+    </div>`; }
+  if (OB.step === 'name') return `<div class="ob">
+      ${obDots(1)}
+      <div style="color:var(--accent)">${flower(72)}</div>
+      <h1 class="ob-h" style="margin-top:10px">What should<br>we call you?</h1>
+      <p class="ob-p left">This is the name your person sees. You can change it later.</p>
+      <div class="ob-form">${field('obName', 'Your name', 'text', 'your name', f.name, 'given-name')}${err}</div>
+      <div class="ob-foot"><button class="press ob-btn" data-act="obsavename" ${OB.busy ? 'disabled' : ''}>${OB.busy ? '<span class="dlg-spin"></span> Saving…' : 'Continue'}</button></div>
+    </div>`;
+  if (OB.step === 'invited' && OB.invite && !OB.invite.found) return `<div class="ob ob-center">
+      <div style="color:var(--accent)">${flower(88)}</div>
+      <h1 class="ob-h" style="margin-top:16px">This invite link doesn’t work</h1>
+      <p class="ob-p">The code <b style="color:var(--ink)">${esc(OB.invite.code || '')}</b> wasn’t found. The link may have been cut off, or the invite was replaced with a new one. Ask for a fresh link, or type the code from their message.</p>
+      ${err}
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="ob" data-to="join">Type the code</button>
+        <button class="press ob-link" data-act="obinvbad">Make an account without an invite</button>
+      </div>
+    </div>`;
+  let h = _onboardView0();
+  if (OB.step === 'invite') h = h.replace(/<label class="ob-field"><span>Their WhatsApp number<\/span><input id="obPContact"[^>]*><\/label>/, phoneField('obPContact'));
+  if (OB.step === 'invited' && OB.invite && OB.invite.found && !OB.invite.open) h = h.replace('data-act="obinvsignup">Create my account', 'data-act="obinvbad">Make an account anyway');
+  return h.replace(/<input id="(obName|obPName)"/g, '<input maxlength="40" id="$1"');
+};
+const _inviteSheet0 = inviteSheet;
+inviteSheet = function () {
+  return _inviteSheet0().replace(/<label class="ob-field"><span>Their WhatsApp number<\/span><input id="invContact"[^>]*><\/label>/, phoneField('invContact')).replace('<input id="invName"', '<input maxlength="40" id="invName"');
+};
+obInvite = async function () {
+  const pname = obVal('obPName').replace(/\s+/g, ' ').slice(0, 40); OB.form.pname = pname;
+  const c = readContact('obPContact');
+  OB.form.obCErr = c.err || ''; OB.err = '';
+  if (!pname) { OB.err = 'Who are you inviting?'; return render(); }
+  if (c.err) return render();
+  if (!CLOUD.couple) { OB.err = 'Can’t reach humm.. right now. Try again in a moment'; return render(); }
+  const a = acct.load(); a.partner = { name: pname, contact: c.ok, code: CLOUD.couple.invite_code, accepted: false };
+  sendInviteTo(a);                       // open WhatsApp straight from the tap
+  try { await saveInvite(pname, c.ok); } catch (e) { OB.err = cloudErr(e, 'Couldn’t save the invite. Try again'); return render(); }
+  obGo('waiting');
+};
+appInvite = async function () {
+  const name = ((document.getElementById('invName') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  OB.form = Object.assign(OB.form || {}, { pname: name });
+  const c = readContact('invContact');
+  OB.form.invCErr = c.err || ''; S.invErr = '';
+  if (!name) { S.invErr = 'Who are you inviting?'; return render(); }
+  if (c.err) return render();
+  const a = acct.load(); a.partner = { name, contact: c.ok, code: CLOUD.couple.invite_code, accepted: false };
+  sendInviteTo(a);
+  try { await saveInvite(name, c.ok); render(); flash(`Invite on its way to ${prettyPhone(c.ok)}`, true); } catch (e) { S.invErr = cloudErr(e, 'Couldn’t save the invite'); render(); }
+};
+/* typing a code: check it really exists (and is still open) before asking you to sign up */
+obJoin = async function () {
+  const code = (obVal('obCode') || '').toUpperCase().replace(/\s+/g, '').replace(/^HUM(?!-)/, 'HUM-');
+  OB.form.code = code;
+  if (!/^HUM-[A-Z0-9]{4}$/.test(code)) { OB.err = 'Codes look like HUM-4F7K: four letters or numbers after HUM-'; return render(); }
+  if (uid() && CLOUD.couple && CLOUD.couple.invite_code === code) { OB.err = 'That’s your own invite code. Send it to your person'; return render(); }
+  OB.busy = true; render();
+  await loadInviteInfo(code);
+  OB.busy = false;
+  const iv = OB.invite || {};
+  if (!iv.found) { OB.err = `We couldn’t find ${code}. Check it against their message (there’s no letter O or I, and no 0 or 1)`; return render(); }
+  if (!iv.open) { OB.err = `${iv.name || 'That'} invite was already used. Ask for a fresh one`; return render(); }
+  setPending(code);
+  if (uid()) return doJoin(code);
+  OB.step = 'invited'; OB.err = ''; render();
+};
+/* a broken link shouldn't keep coming back on every open */
+const _loadInviteInfo0 = loadInviteInfo;
+loadInviteInfo = async function (code) {
+  await _loadInviteInfo0(code);
+  if (OB.invite && !OB.invite.found && !NET.online) OB.invite.found = true;   // can't check while offline: don't call it broken
+};
+
+/* first sign-in with a code: ask for a name before anything else; then the usual setup */
+const _afterSignIn0 = afterSignIn;
+afterSignIn = async function (user, quiet) {
+  if (!user) return;
+  CLOUD.user = user; obxLoad();
+  if (!OB.nameDone) {
+    try {
+      const { data: me, error } = await CLOUD.sb.from('profiles').select('id,name').eq('id', user.id).maybeSingle();
+      const metaName = user.user_metadata && user.user_metadata.name;
+      if (!error && (!me || !(me.name || '').trim()) && !metaName && !(OB.form.name || '').trim()) { OB.step = 'name'; OB.err = ''; render(); setTimeout(() => { const i = document.getElementById('obName'); if (i) i.focus(); }, 380); return; }
+    } catch (e) {}
+  }
+  await _afterSignIn0(user, quiet);
+};
+/* the email's one-tap link signed you in in another tab (or this one): carry on from the code screen */
+let authHooked = false;
+const _cloudStart0 = cloudStart;
+cloudStart = async function () {
+  await _cloudStart0();
+  if (authHooked || !CLOUD.sb) return; authHooked = true;
+  CLOUD.sb.auth.onAuthStateChange((ev, s) => {
+    if (ev !== 'SIGNED_IN' || !s || !s.user) return;
+    setTimeout(() => { if (!CLOUD.user && !OB.busy && onboarding() && ['code', 'email', 'welcome', 'login', 'invited'].includes(OB.step)) afterSignIn(s.user); }, 700);
+  });
+};
+
+/* =====================================================================
+   3. SYNCED: favourites, play history, live chat, the online queue
+   ===================================================================== */
+const FAV = { rows: [], items: {} };
+const songRef = id => 'song:' + id;
+const favMine = ref => FAV.rows.some(r => r.ref === ref && r.user_id === uid());
+const favTheirs = ref => FAV.rows.some(r => r.ref === ref && r.user_id && r.user_id !== uid());
+const favLocalKey = () => 'humm-favs-' + (uid() || 'x');
+function favLocalLoad() { try { const l = JSON.parse(localStorage.getItem(favLocalKey()) || '[]'); FAV.rows = l; } catch (e) { FAV.rows = []; } }
+function favLocalSave() { try { localStorage.setItem(favLocalKey(), JSON.stringify(FAV.rows.filter(r => r.user_id === uid()).slice(0, 500))); } catch (e) {} }
+async function loadFavs() {
+  if (!CLOUD.couple) return;
+  if (!FEAT.favorites) return favLocalLoad();
+  const { data, error } = await CLOUD.sb.from('favorites').select('*').eq('couple_id', CLOUD.couple.id).order('created_at', { ascending: false });
+  if (error) { if (isMissing(error)) { FEAT.favorites = false; favLocalLoad(); } return; }
+  FAV.rows = data || [];
+  (data || []).forEach(r => { if (r.item) FAV.items[r.ref] = r.item; });
+}
+const HEART_O = '<path d="M12 20s-7-4.4-8.6-9.1C2.3 7.6 4.6 4.5 7.8 4.5c1.9 0 3.3 1 4.2 2.4.9-1.4 2.3-2.4 4.2-2.4 3.2 0 5.5 3.1 4.4 6.4C19 15.6 12 20 12 20z"/>';
+function heartBtn(ref, item, cls, size) {
+  if (item) FAV.items[ref] = Object.assign({}, FAV.items[ref] || {}, item);
+  const m = favMine(ref), t = favTheirs(ref), s = size || 20;
+  const lbl = m ? 'Remove from your favourites' : 'Add to your favourites';
+  return `<button class="press fav-btn ${m ? 'on' : ''} ${cls || ''}" data-act="fav" data-ref="${esc(ref)}" aria-pressed="${m}" aria-label="${lbl}${t ? ` (${esc(P.name)} loves it too)` : ''}">
+    ${svg(s, HEART_O, `fill="${m ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"`)}${t ? `<i class="fav-them" aria-hidden="true">${esc(P.ini)}</i>` : ''}</button>`;
+}
+function toggleFav(ref, btn) {
+  if (!uid() || !CLOUD.couple) return;
+  const mine = favMine(ref), item = FAV.items[ref] || null;
+  if (mine) FAV.rows = FAV.rows.filter(r => !(r.ref === ref && r.user_id === uid()));
+  else FAV.rows.unshift({ id: newId(), couple_id: CLOUD.couple.id, user_id: uid(), ref, item, created_at: nowIso() });
+  paintHearts(ref, !mine);
+  if (navigator.vibrate) try { navigator.vibrate(mine ? 8 : [10, 30, 14]); } catch (e) {}
+  if (!mine) flash(ref.startsWith('song:') ? 'Added to Loved' : 'Added to Loved · find it under Loved', true);
+  if (!FEAT.favorites) { favLocalSave(); return; }
+  const row = mine ? null : (({ id, couple_id, user_id, ref, item }) => ({ id, couple_id, user_id, ref, item }))(FAV.rows[0]);
+  const op = mine ? { kind: 'unfav', key: 'fav:' + ref, ref, at: nowIso() } : { kind: 'fav', key: 'fav:' + ref, row, at: nowIso() };
+  if (!NET.online) { obxAdd(op); return; }
+  Promise.resolve(OBX_RUN[op.kind](op)).then(r => {
+    if (!r || !r.error) { if (!mine) pushPartner('fav', { ref, title: item && item.title }, 3 * 60 * 1000); return; }
+    if (isOffline(r.error)) return obxAdd(op);
+    if (isMissing(r.error)) { FEAT.favorites = false; favLocalSave(); return; }
+    // the server said no: put it back how it was
+    if (mine) FAV.rows.unshift({ id: newId(), couple_id: CLOUD.couple.id, user_id: uid(), ref, item }); else FAV.rows = FAV.rows.filter(x => !(x.ref === ref && x.user_id === uid()));
+    paintHearts(ref, mine); flash(cloudErr(r.error, 'Couldn’t save that. Try again'));
+  }, e => obxAdd(op));
+}
+function paintHearts(ref, popOn) {
+  app.querySelectorAll('.fav-btn').forEach(b => {
+    if (b.dataset.ref !== ref) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = heartBtn(ref, null, [...b.classList].filter(c => !/^(press|fav-btn|on|pop)$/.test(c)).join(' '), +(b.querySelector('svg') || {}).getAttribute?.('width') || 20);
+    const nb = tmp.firstElementChild; if (popOn) nb.classList.add('pop');
+    b.replaceWith(nb);
+  });
+  if (S.lib === 'loved' && S.tab === 'songs') { const l = app.querySelector('#list'); if (l) l.innerHTML = listRows(); }
+  if (S.yttOpen && S.yttTab === 'loved') paintYttPane();
+}
+function onFavChange(p) {
+  if (p.eventType === 'DELETE') {
+    const o = p.old || {};
+    FAV.rows = FAV.rows.filter(r => o.id ? r.id !== o.id : !(r.ref === o.ref && r.user_id === o.user_id));
+    if (o.ref) paintHearts(o.ref); else softRender();
+    return;
+  }
+  const r = p.new; if (!r || !r.ref) return;
+  if (r.item) FAV.items[r.ref] = r.item;
+  FAV.rows = FAV.rows.filter(x => x.id !== r.id && !(x.ref === r.ref && x.user_id === r.user_id));
+  FAV.rows.unshift(r);
+  paintHearts(r.ref);
+  if (p.eventType === 'INSERT' && r.user_id !== uid()) {
+    const title = r.ref.startsWith('song:') ? (ALL.includes(r.ref.slice(5)) ? song(r.ref.slice(5)).t : '') : (r.item && r.item.title) || '';
+    flash(`${P.name} loved ${title ? '“' + title + '”' : 'a song'} ♡`, true);
+  }
+}
+
+/* ----- play history: both phones, both people ----- */
+const PLAYS = { online: [] };
+const lastPlay = {};
+function dayLabel(d) {
+  const t = new Date(); t.setHours(0, 0, 0, 0); const x = new Date(d); x.setHours(0, 0, 0, 0);
+  const diff = Math.round((t - x) / 86400000);
+  return diff === 0 ? 'Today' : diff === 1 ? 'Yesterday' : diff < 7 ? x.toLocaleDateString('en-GB', { weekday: 'long' }) : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+const timeLabel = d => { const x = new Date(d), mins = (Date.now() - x) / 60000; return mins < 1 ? 'just now' : mins < 60 ? Math.floor(mins) + 'm ago' : x.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase(); };
+function logPlay(ref, item, extra) {
+  if (!uid() || !CLOUD.couple || !ref) return;
+  const together = !!(extra && extra.together);
+  if (!together && lastPlay[ref] && Date.now() - lastPlay[ref] < 90 * 1000) return;   // a quick replay isn't a new listen
+  lastPlay[ref] = Date.now();
+  const row = { id: newId(), couple_id: CLOUD.couple.id, user_id: uid(), ref, item: item || null, together, mins: extra && extra.mins != null ? Math.min(1440, Math.round(extra.mins)) : null };
+  if (!ref.startsWith('song:')) { PLAYS.online.unshift(Object.assign({ created_at: nowIso() }, row)); PLAYS.online = PLAYS.online.slice(0, 60); }
+  if (!FEAT.plays) return;
+  if (!NET.online) return obxAdd({ kind: 'play', key: row.id, row, at: nowIso() });
+  Promise.resolve(OBX_RUN.play({ row })).then(r => { if (r && r.error) { if (isMissing(r.error)) FEAT.plays = false; else if (isOffline(r.error)) obxAdd({ kind: 'play', key: row.id, row, at: nowIso() }); } }, () => obxAdd({ kind: 'play', key: row.id, row, at: nowIso() }));
+}
+function historyFromRows(rows) {
+  const hist = [], seenTogether = [];
+  rows.forEach(r => {
+    if (!(r.ref || '').startsWith('song:')) return;
+    const id = r.ref.slice(5); if (!ALL.includes(id)) return;
+    const at = new Date(r.created_at).getTime();
+    if (r.together) {   // both phones log a together session: keep one
+      if (seenTogether.some(x => x.id === id && Math.abs(x.at - at) < 10 * 60000)) return;
+      seenTogether.push({ id, at });
+    }
+    hist.push({ type: r.together ? 'together' : (r.user_id === uid() ? 'A' : 'K'), id, mins: r.mins || 1, at, day: dayLabel(at), time: timeLabel(at) });
+  });
+  SONGS.forEach(s => { if (s.created_at) { const at = new Date(s.created_at).getTime(); hist.push({ type: 'added', by: s.by, id: s.id, at, day: dayLabel(at), time: timeLabel(at) }); } });
+  return hist.sort((a, b) => b.at - a.at).slice(0, 200);
+}
+async function loadPlays() {
+  if (!CLOUD.couple || !FEAT.plays) return;
+  const { data, error } = await CLOUD.sb.from('plays').select('*').eq('couple_id', CLOUD.couple.id).order('created_at', { ascending: false }).limit(300);
+  if (error) { if (isMissing(error)) FEAT.plays = false; return; }
+  PLAYS.rows = data || [];
+  PLAYS.online = (data || []).filter(r => !(r.ref || '').startsWith('song:') && r.item).slice(0, 60);
+  S.history = historyFromRows(PLAYS.rows);
+}
+function onPlayChange(p) {
+  if (p.eventType !== 'INSERT' || !p.new) return;
+  const r = p.new; if (r.user_id === uid() && (PLAYS.rows || []).some(x => x.id === r.id)) return;
+  PLAYS.rows = [r].concat((PLAYS.rows || []).filter(x => x.id !== r.id)).slice(0, 300);
+  if (!(r.ref || '').startsWith('song:')) { if (r.item && !PLAYS.online.some(x => x.id === r.id)) PLAYS.online.unshift(r); }
+  else if (r.user_id !== uid()) { S.history = historyFromRows(PLAYS.rows); if (S.tab === 'songs' || S.tab === 'home') softRender(); }
+}
+/* every listen that the app already notices is now saved for both of you */
+const _logHistory0 = logHistory;
+logHistory = function (h) {
+  _logHistory0(h);
+  const head = S.history[0]; if (head) head.at = Date.now();
+  if (h.type === 'A' && h.id) logPlay(songRef(h.id), null);
+  if (h.type === 'together' && h.id) logPlay(songRef(h.id), null, { together: true, mins: h.mins || 1 });
+};
+
+/* ----- chat while you listen online ----- */
+const CHAT = { list: [], unread: 0, draft: '' };
+async function loadChat() {
+  if (!CLOUD.couple || !FEAT.chat) return;
+  const { data, error } = await CLOUD.sb.from('chat').select('*').eq('couple_id', CLOUD.couple.id).order('created_at', { ascending: false }).limit(80);
+  if (error) { if (isMissing(error)) FEAT.chat = false; return; }
+  const pend = CHAT.list.filter(x => x.pending);
+  CHAT.list = (data || []).reverse(); pend.forEach(chatAdd);
+}
+function chatAdd(r) {
+  if (!r || !r.id) return;
+  const i = CHAT.list.findIndex(x => x.id === r.id);
+  if (i > -1) { CHAT.list[i] = Object.assign(CHAT.list[i], r, { pending: r.pending && CHAT.list[i].pending }); return; }
+  CHAT.list.push(r); CHAT.list.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)); CHAT.list = CHAT.list.slice(-150);
+}
+function sendChat() {
+  const inp = app.querySelector('#yChatIn'), text = ((inp && inp.value) || CHAT.draft || '').trim().slice(0, 500);
+  if (!text) return;
+  if (!paired()) { S.inviteSheet = true; render(); return; }
+  const cur = yttCur(), row = { id: newId(), couple_id: CLOUD.couple.id, author: uid(), body: text, ref: cur ? cur.id : null };
+  CHAT.draft = ''; if (inp) inp.value = '';
+  chatAdd(Object.assign({ created_at: nowIso(), pending: true }, row)); paintChat('smooth');
+  const pm = partnerMeta(), away = !(pm && pm.ytt);
+  if (!FEAT.chat) { bcast('chat', row); const c = CHAT.list.find(x => x.id === row.id); if (c) c.pending = false; paintChat(true); return; }
+  bcast('chat', row);                     // shows instantly on their phone; the database keeps it
+  if (!NET.online) { obxAdd({ kind: 'chat', key: row.id, row, at: nowIso() }); return; }
+  Promise.resolve(OBX_RUN.chat({ row })).then(r => {
+    const c = CHAT.list.find(x => x.id === row.id);
+    if (!r || !r.error) { if (c) c.pending = false; paintChat(); if (away) pushPartner('chat', { id: row.id }, 45000); return; }
+    if (isOffline(r.error)) return obxAdd({ kind: 'chat', key: row.id, row, at: nowIso() });
+    if (isMissing(r.error)) { FEAT.chat = false; if (c) c.pending = false; paintChat(); return; }
+    CHAT.list = CHAT.list.filter(x => x.id !== row.id); paintChat(); flash(cloudErr(r.error, 'Couldn’t send. Try again'));
+  }, () => obxAdd({ kind: 'chat', key: row.id, row, at: nowIso() }));
+}
+function onChatIn(r) {
+  if (!r || !r.id || r.author === uid()) return;
+  const isNew = !CHAT.list.some(x => x.id === r.id);
+  chatAdd(Object.assign({ created_at: r.created_at || nowIso() }, r));
+  if (!isNew) return;
+  const looking = S.yttOpen && S.yttTab === 'chat' && !document.hidden;
+  if (!looking) {
+    CHAT.unread++;
+    if (S.yttOpen) flash(`${P.name}: ${r.body}`, true);
+    else if (!document.hidden) flash(`${P.name} wrote while listening: ${r.body}`, true);
+  }
+  paintChat(looking);
+  if (!S.yttOpen) softRender();
+}
+function chatHTML() {
+  if (!CHAT.list.length) return `<div class="yc-empty"><span>${I.heart('currentColor', 18)}</span><b>Say something about this song</b><small>Messages here are just for the two of you, while you listen.</small></div>`;
+  let lastDay = '';
+  return CHAT.list.slice(-80).map(m => {
+    const d = dayLabel(m.created_at), sep = d !== lastDay ? `<div class="yc-day">${d}</div>` : ''; lastDay = d;
+    const mine = m.author === uid();
+    return `${sep}<div class="yc ${mine ? 'a' : 'k'} ${m.pending ? 'pending' : ''}"><span>${esc(m.body)}</span><small>${m.pending ? (NET.online ? 'sending…' : 'waiting for internet') : new Date(m.created_at).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase()}</small></div>`;
+  }).join('');
+}
+function paintChat(scroll) {
+  const box = app.querySelector('#yChat'), sc = app.querySelector('.ytt-scroll');
+  if (box) { const atEnd = !sc || sc.scrollHeight - sc.scrollTop - sc.clientHeight < 80; box.innerHTML = chatHTML(); if (sc && (scroll || atEnd)) sc.scrollTo({ top: sc.scrollHeight, behavior: scroll === 'smooth' ? 'smooth' : 'auto' }); }
+  if (S.yttOpen && S.yttTab === 'chat') CHAT.unread = 0;
+  app.querySelectorAll('[data-chat-badge]').forEach(b => { b.textContent = CHAT.unread > 9 ? '9+' : CHAT.unread || ''; b.classList.toggle('on', CHAT.unread > 0); });
+}
+
+/* ----- the online queue is saved, so it's still there next time you both open it ----- */
+let yttSaveT = null;
+function yttPersist() {
+  if (!FEAT.couple_state || !CLOUD.couple || !NET.online) return;
+  clearTimeout(yttSaveT);
+  yttSaveT = setTimeout(async () => {
+    const q = YTS.q, snap = Object.assign({}, q, { pos: yttExpected(), t0: Date.now(), playing: false });
+    const r = await CLOUD.sb.from('couple_state').upsert({ couple_id: CLOUD.couple.id, ytt: snap, updated_by: uid(), updated_at: nowIso() }, { onConflict: 'couple_id' });
+    if (r.error && isMissing(r.error)) FEAT.couple_state = false;
+  }, 1200);
+}
+async function loadYttState() {
+  if (!FEAT.couple_state || !CLOUD.couple) return;
+  const { data, error } = await CLOUD.sb.from('couple_state').select('ytt').eq('couple_id', CLOUD.couple.id).maybeSingle();
+  if (error) { if (isMissing(error)) FEAT.couple_state = false; return; }
+  const s = data && data.ytt;
+  if (!s || !Array.isArray(s.queue) || (s.rev || 0) <= (YTS.q.rev || 0)) return;
+  if (YTS.q.playing) return;                        // something is playing right now: the live one wins
+  YTS.q = Object.assign({}, s, { playing: false, t0: Date.now() }); YTS.stale = true; yttSave();
+}
+const _yttCommit0 = yttCommit;
+yttCommit = function (mutate) {
+  const before = yttCur() && yttCur().key;
+  _yttCommit0(mutate);
+  const cur = yttCur();
+  if (cur && YTS.q.playing && cur.key !== before) {
+    logPlay(cur.id, { title: cur.title, artist: cur.artist || '', thumb: cur.thumb || '', secs: cur.secs || 0 });
+    const pm = partnerMeta(); if (!(pm && pm.ytt)) pushPartner('online', { title: cur.title }, 15 * 60 * 1000);
+  }
+  yttPersist();
+};
+
+/* ----- load all of it with the rest, before the live connection opens ----- */
+loadCouple = async function () {
+  const sb = CLOUD.sb;
+  const { data: c, error } = await sb.rpc('ensure_couple');
+  if (error) throw error;
+  CLOUD.couple = Array.isArray(c) ? c[0] : c;
+  const pid = CLOUD.couple.a === uid() ? CLOUD.couple.b : CLOUD.couple.a;
+  CLOUD.partner = null;
+  if (pid) { const { data: p } = await sb.from('profiles').select('*').eq('id', pid).maybeSingle(); CLOUD.partner = p || { id: pid, name: 'your person' }; }
+  syncAcct();
+  await Promise.all([loadLibrary(), loadNotes()]);
+  await Promise.allSettled([loadPlaylists(), loadFavs(), loadPlays(), loadChat(), loadYttState()]);
+  reapplyOutbox();
+  subscribe();
+  setTimeout(flushOutbox, 800);
+};
+/* enterApp brings back this phone's saved history; the shared one from the server is the real one */
+const _enterApp0 = enterApp;
+enterApp = function () {
+  _enterApp0();
+  if (PLAYS.rows && PLAYS.rows.length) { S.history = historyFromRows(PLAYS.rows); softRender(); }
+  paintNet();
+};
+
+/* the live connection now also carries favourites, history and chat */
+subscribe = function () {
+  const sb = CLOUD.sb, cid = CLOUD.couple.id;
+  if (CLOUD.chan) { try { sb.removeChannel(CLOUD.chan); } catch (e) {} CLOUD.chan = null; }
+  const ch = sb.channel('couple:' + cid, { config: { presence: { key: uid() }, broadcast: { self: false } } });
+  const pg = (table, fn, f) => ch.on('postgres_changes', { event: '*', schema: 'public', table, filter: f || 'couple_id=eq.' + cid }, fn);
+  pg('notes', onNoteChange); pg('songs', onSongChange); pg('couples', onCoupleChange, 'id=eq.' + cid); pg('playlists', plChanged); pg('playlist_songs', plChanged);
+  const extras = FEAT.rtExtras;
+  if (extras && FEAT.favorites) pg('favorites', onFavChange);
+  if (extras && FEAT.plays) pg('plays', onPlayChange);
+  if (extras && FEAT.chat) pg('chat', p => { if (p.eventType === 'INSERT') onChatIn(p.new); });
+  ch.on('presence', { event: 'sync' }, onPresence)
+    .on('broadcast', { event: 'session' }, m => onSessionMsg(m.payload || {}))
+    .on('broadcast', { event: 'thinking' }, () => onThinking())
+    .on('broadcast', { event: 'react' }, m => remoteReact((m.payload || {}).kind))
+    .on('broadcast', { event: 'game' }, m => onGameMsg(m.payload || {}))
+    .on('broadcast', { event: 'ytt' }, m => onYttMsg(m.payload || {}))
+    .on('broadcast', { event: 'chat' }, m => onChatIn(m.payload || {}))
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') { NET.subAt = Date.now(); NET.rt = true; NET.rtBadSince = 0; paintNet(); trackMe(); if (typeof yttHello === 'function' && (YTS.player || S.yttOpen || YTS.q.queue.length)) yttHello(); }
+      if (status === 'SUBSCRIBED') ch.__ok = true;
+      if (status === 'CHANNEL_ERROR' && extras && CLOUD.chan === ch && !ch.__retried && !ch.__ok && navigator.onLine) {   // the new tables aren't live yet: reconnect without them
+        ch.__retried = true; FEAT.rtExtras = false; setTimeout(() => { if (CLOUD.chan === ch) subscribe(); }, 400);
+      }
+    });
+  CLOUD.chan = ch;
+};
+/* presence also says whether you're in a together session, so a phone that dropped can't stay "live" alone */
+trackMe = (function () {
+  let t = null;
+  return function () {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (!CLOUD.chan) return;
+      const st = S.status.A ? { k: S.status.A.k, text: S.status.A.text, at: S.status.A.at || Date.now() } : null;
+      try { CLOUD.chan.track({ song_id: S.curId || null, playing: !!S.playing, pos: Math.round(S.progress || 0), at: Date.now(), status: st, name: ME.name, ytt: !!S.yttOpen, ses: S.session === 'live', game: !!S.game, build: typeof BUILD === 'string' ? BUILD : '' }); } catch (e) {}
+    }, 250);
+  };
+})();
+
+/* =====================================================================
+   4. YOUR PERSON DROPS OFF: together, draw & guess, listen online
+   ===================================================================== */
+let dropT = null, sesGoneT = null, gameDropT = null;
+const _onPresence0 = onPresence;
+onPresence = function () {
+  _onPresence0();
+  const m = partnerMeta();
+  if (m) {
+    if (dropT) { clearTimeout(dropT); dropT = null; if (S.session === 'live') flash(`${P.name} is back`, true); }
+    if (gameDropT) { clearTimeout(gameDropT); gameDropT = null; S.gWait = null; paintGameWait(); }
+    // they're here, but not in the session any more (their phone dropped and came back): end it on this side too
+    if (S.session === 'live' && m.ses === false) { if (!sesGoneT) sesGoneT = setTimeout(() => { sesGoneT = null; const mm = partnerMeta(); if (S.session === 'live' && mm && mm.ses === false) endTogether(`${P.name} stopped listening together · you’re listening on your own`); }, 7000); }
+    else if (sesGoneT) { clearTimeout(sesGoneT); sesGoneT = null; }
+  } else {
+    const settled = Date.now() - (NET.subAt || 0) > 5000;
+    if (S.session === 'live' && !dropT) { dropT = setTimeout(partnerDropped, 9000); if (settled && NET.online && NET.rt) flash(`${P.name}’s connection dropped · waiting a moment`, true); }
+    if (S.game && !gameDropT) startGameDropClock();
+  }
+  if (S.yttOpen) paintYttStatus();
+};
+function endTogether(msg) {
+  if (S.session !== 'live') return;
+  logHistory({ type: 'together', id: S.curId, mins: Math.max(1, Math.round((Date.now() - (S.sessionStart || Date.now())) / 60000)) });
+  S.partner = { status: 'idle', songId: S.curId, prog: 0, online: !!partnerMeta() };
+  Object.assign(S, { session: null, overlay: S.overlay === 'session' ? 'player' : S.overlay });
+  render(); trackMe();
+  flash(msg);
+  if (document.hidden) phoneNotify(msg.split(' · ')[0], `You’re still listening to ${song(S.curId).t}`, 'msg');
+}
+function partnerDropped() {
+  dropT = null;
+  if (partnerMeta() || S.session !== 'live') return;
+  if (!NET.online || !NET.rt) { dropT = setTimeout(partnerDropped, 4000); return; }   // it's this phone that's offline: don't end anything yet
+  endTogether(`${P.name} lost connection · you’re still listening`);
+}
+function startGameDropClock() {
+  const t0 = Date.now(), LIMIT = 20;
+  const tick = () => {
+    if (!S.game) { gameDropT = null; S.gWait = null; return; }
+    if (partnerMeta()) { gameDropT = null; S.gWait = null; paintGameWait(); return; }
+    if (!NET.online || !NET.rt) { S.gWait = 'me'; paintGameWait(); gameDropT = setTimeout(tick, 1000); return; }   // you're the one offline
+    const left = LIMIT - Math.floor((Date.now() - t0) / 1000);
+    if (left <= 0) { gameDropT = null; S.gWait = null; const nm = P.name; gQuit(true); flash(`${nm} left the game`); return; }
+    S.gWait = left; paintGameWait(); gameDropT = setTimeout(tick, 1000);
+  };
+  gameDropT = setTimeout(tick, 1500);
+}
+function paintGameWait() {
+  const old = app.querySelector('.g-wait'); if (old) old.remove();
+  if (!S.game || !S.gWait) return;
+  const host = app.querySelector('.overlay.game') || app;
+  host.insertAdjacentHTML('beforeend', `<div class="g-wait" role="status" aria-live="polite"><span class="net-spin"></span>${S.gWait === 'me' ? 'You’re offline · reconnecting…' : `${esc(P.name)} dropped off · ending in ${S.gWait}s`}</div>`);
+}
+function paintYttStatus() {
+  const el = app.querySelector('.ytt-status'); if (!el) return;
+  const pm = partnerMeta(), here = !!(pm && pm.ytt), on = !!pm;
+  el.classList.toggle('live', here); el.classList.toggle('away', on && !here);
+  el.innerHTML = `<span class="dot"></span>${here ? esc(P.name) + ' is listening with you' : on ? esc(P.name) + ' is in the app, not here' : esc(P.name) + ' is offline'}`;
+}
+
+/* =====================================================================
+   5. STORAGE: how much of the free 1 GB is used, warnings, clear errors
+   ===================================================================== */
+const STORE_LIMIT = 1024 * 1024 * 1024;
+const STORE = { used: null, at: 0, busy: false, warned: false };
+const mb = b => b >= 1024 * 1024 * 1024 ? (b / 1024 / 1024 / 1024).toFixed(2) + ' GB' : Math.max(1, Math.round(b / 1024 / 1024)) + ' MB';
+async function loadStorage(force) {
+  if (!cloudOn() || !CLOUD.couple || STORE.busy) return STORE.used;
+  if (!force && STORE.used != null && Date.now() - STORE.at < 60000) return STORE.used;
+  STORE.busy = true; STORE.at = Date.now();
+  try {
+    let used = null;
+    if (FEAT.storage_used) { const r = await CLOUD.sb.rpc('storage_used'); if (!r.error && r.data != null) used = +r.data; else if (r.error && isMissing(r.error)) FEAT.storage_used = false; }
+    if (used == null) {
+      used = 0;
+      for (const who of [uid(), CLOUD.partner && CLOUD.partner.id].filter(Boolean)) {
+        const { data } = await CLOUD.sb.storage.from('songs').list(who, { limit: 1000 });
+        (data || []).forEach(f => { used += (f.metadata && f.metadata.size) || 0; });
+      }
+    }
+    STORE.used = used; STORE.at = Date.now();
+  } catch (e) {} finally { STORE.busy = false; }
+  return STORE.used;
+}
+function storageHTML() {
+  const u = STORE.used;
+  if (u == null) return `<div class="pg-row static"><span>Song storage</span><b class="pg-val muted">checking…</b></div>`;
+  const pct = Math.min(100, u / STORE_LIMIT * 100), lvl = pct >= 95 ? 'full' : pct >= 85 ? 'warn' : '';
+  return `<div class="pg-row static store-row"><span>Song storage</span><b class="pg-val ${lvl ? 'store-' + lvl : 'muted'}">${mb(u)} of 1 GB</b></div>
+    <div class="store-bar ${lvl}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Song storage used"><i style="width:${Math.max(1.5, pct)}%"></i></div>
+    ${lvl ? `<p class="store-note">${lvl === 'full' ? 'Storage is full. Remove a few songs you don’t play to add new ones.' : `Almost full: about ${plural(Math.max(0, Math.floor((STORE_LIMIT - u) / (5 * 1024 * 1024))), 'more song')} fit. Remove ones you don’t play to make room.`}</p>` : ''}`;
+}
+async function roomFor(bytes) {
+  const u = await loadStorage(true);
+  if (u == null) return true;
+  if (u + bytes > STORE_LIMIT * 0.995) { flash(`Storage is full (${mb(u)} of 1 GB). Remove a few songs to add new ones`); return false; }
+  return true;
+}
+const _addSong0 = addSong;
+addSong = async function () {
+  const u = S.up; if (!u || u.busy) return;
+  if (u.file && !(await roomFor(u.file.size || 0))) return;
+  await _addSong0();
+  STORE.at = 0; afterUploadCheck();
+};
+const _batchAdd0 = batchAdd;
+batchAdd = async function (files) {
+  const total = [...(files || [])].reduce((a, f) => a + (f.size || 0), 0);
+  if (total && !(await roomFor(total))) return;
+  await _batchAdd0(files);
+  STORE.at = 0; afterUploadCheck();
+};
+async function afterUploadCheck() { const u = await loadStorage(true); if (u != null && u > STORE_LIMIT * 0.85 && !STORE.warned) { STORE.warned = true; setTimeout(() => flash(`Storage is ${Math.round(u / STORE_LIMIT * 100)}% full · see it in your profile`), 2600); } }
+
+/* =====================================================================
+   6. PROFILE: your own name, storage, help when notifications are blocked
+   ===================================================================== */
+const _profileSheet0 = profileSheet;
+profileSheet = function () {
+  let h = _profileSheet0();
+  if (!h) return h;
+  if (STORE.used == null || Date.now() - STORE.at > 60000) loadStorage().then(() => { if (S.profile) { const s = app.querySelector('.store-wrap'); if (s) s.innerHTML = storageHTML(); } });
+  h = h.replace('<div class="pg-title">Account</div>', `<div class="pg-title">Storage</div><div class="pg-card store-wrap">${storageHTML()}</div><div class="pg-title">Account</div>`);
+  h = h.replace('<div class="pg-row static"><span>Signed in as</span>', `<button class="press pg-row" data-act="editname"><span>Your name</span><b class="pg-val ell">${esc(ME.name)}</b></button><div class="pg-row static"><span>Signed in as</span>`);
+  if (canNotify() && Notification.permission === 'denied') h = h.replace('data-act="asknotify"', 'data-act="notifhelp"');
+  return h;
+};
+function notifHelpDialog() {
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  return `<div class="dlg-wrap" role="dialog" aria-modal="true" aria-labelledby="nhT">
+    <button class="dlg-backdrop" data-act="notifhelpno" aria-label="Close"></button>
+    <div class="dlg">
+      <div class="dlg-ico soft">${svg(24, '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}</div>
+      <h2 id="nhT">Notifications are blocked</h2>
+      <p>Your phone is stopping humm.. from showing them. To turn them back on:</p>
+      <ol class="nh-steps">${ios ? '<li>Open <b>Settings</b> › <b>Notifications</b></li><li>Find <b>humm..</b> and turn on <b>Allow Notifications</b></li><li>Come back here and tap <b>Phone notifications</b></li>'
+        : '<li>Long-press the humm.. icon › <b>App info</b> (or tap the lock icon next to the address in Chrome)</li><li>Open <b>Notifications</b> and turn them <b>on</b></li><li>Come back here and tap <b>Phone notifications</b></li>'}</ol>
+      <div class="dlg-actions"><button class="press dlg-btn accent" data-act="notifhelpno">Got it</button></div>
+    </div>
+  </div>`;
+}
+function editNameDialog() {
+  return `<div class="dlg-wrap" role="dialog" aria-modal="true" aria-labelledby="enT">
+    <button class="dlg-backdrop" data-act="editnameno" aria-label="Cancel"></button>
+    <div class="dlg">
+      <div class="dlg-ico soft">${svg(22, '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>')}</div>
+      <h2 id="enT">Your name</h2>
+      <p>${paired() ? `This is what ${esc(P.name)} sees, unless they’ve given you a nickname.` : 'This is the name your person sees.'}</p>
+      <input id="myNameIn" class="dlg-input" value="${esc(S.myNameDraft != null ? S.myNameDraft : ME.name)}" maxlength="40" autocomplete="given-name" enterkeyhint="done" aria-label="Your name">
+      <div class="dlg-actions">
+        <button class="press dlg-btn ghost" data-act="editnameno">Cancel</button>
+        <button class="press dlg-btn accent" data-act="editnamesave" ${S.savingName ? 'disabled' : ''}>${S.savingName ? '<span class="dlg-spin"></span>' : 'Save'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+async function saveMyName() {
+  const v = ((document.getElementById('myNameIn') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!v) { flash('Your name can’t be empty'); return; }
+  S.savingName = true; render();
+  const r = await CLOUD.sb.from('profiles').update({ name: v }).eq('id', uid());
+  S.savingName = false;
+  if (r.error) { render(); flash(cloudErr(r.error, 'Couldn’t save your name. Try again')); return; }
+  CLOUD.me.name = v; CLOUD.sb.auth.updateUser({ data: { name: v } }).catch(() => {});
+  syncAcct(); S.editName = false; S.myNameDraft = null; render(); trackMe();
+  flash(`Saved · you’re ${v}`);
+}
+
+/* =====================================================================
+   7. LISTEN ONLINE: one screen with the player, reactions, chat and loved songs
+   ===================================================================== */
+const REACTS = [['heart', '#E04A6A'], ['fire', '#E0611A'], ['star', 'var(--accent)']];
+const reactIco = (k, s) => k === 'heart' ? I.heart('currentColor', s) : k === 'fire' ? I.fire(s) : I.star(s);
+function yttItemOf(ref) {
+  const qi = YTS.q.queue.find(x => x.id === ref) || YTS.results.find(x => x.id === ref);
+  return qi || FAV.items[ref] || (PLAYS.online.find(x => x.ref === ref) || {}).item || null;
+}
+function yttLovedList() {
+  const seen = new Set(), out = [];
+  FAV.rows.forEach(r => { if (r.ref.startsWith('song:') || seen.has(r.ref)) return; const it = r.item || FAV.items[r.ref]; if (!it) return; seen.add(r.ref); out.push(Object.assign({ id: r.ref }, it)); });
+  return out;
+}
+function yttRecent() {
+  const seen = new Set(), out = [];
+  PLAYS.online.forEach(r => { if (seen.has(r.ref) || !r.item) return; seen.add(r.ref); out.push(Object.assign({ id: r.ref }, r.item)); });
+  return out.slice(0, 20);
+}
+function yttRow(it, i, kind) {
+  const q = YTS.q, on = kind === 'q' && i === q.index;
+  const act = kind === 'q' ? 'yttplayat' : kind === 'r' ? 'yttaddnow' : 'yttlovenow';
+  return `<div class="ytt-row ${on ? 'on' : ''}">
+      <button class="press ytt-row-main" data-act="${act}" data-i="${i}" ${kind === 'l' || kind === 'h' ? `data-ref="${esc(it.id)}"` : ''}>
+        <span class="ytt-th ${isAu(it.id) ? 'sq' : ''}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${on && q.playing ? '<i class="ytt-eq"><b></b><b></b><b></b></i>' : ''}</span>
+        <span class="ytt-tx"><b class="ell">${esc(it.title || 'Untitled')}</b><small>${yttSrcTag(it)}<span class="ell">${esc(it.artist || '')}${it.secs ? ' · ' + yttFmt(it.secs) : ''}</span></small></span>
+      </button>
+      ${heartBtn(it.id, { title: it.title || '', artist: it.artist || '', thumb: it.thumb || '', secs: it.secs || 0 }, 'ytt-mini', 18)}
+      ${kind === 'q' ? `<button class="press ytt-mini" data-act="yttremove" data-i="${i}" aria-label="Remove from queue">${I.x}</button>`
+        : `<button class="press ytt-mini" data-act="${kind === 'r' ? 'yttaddend' : 'yttloveend'}" data-i="${i}" ${kind !== 'r' ? `data-ref="${esc(it.id)}"` : ''} aria-label="Add to queue">${svg(18, '<path d="M12 5v14M5 12h14"/>', 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"')}</button>`}
+    </div>`;
+}
+function yttPaneHTML() {
+  const q = YTS.q, tab = S.yttTab || 'queue';
+  if (tab === 'chat') return `<div class="yc-list" id="yChat" aria-live="polite">${chatHTML()}</div>`;
+  if (tab === 'loved') {
+    const loved = yttLovedList(), recent = yttRecent().filter(x => !loved.some(l => l.id === x.id));
+    return `${loved.length ? `<div class="ytt-sub">loved by you two</div>${loved.map((it, i) => yttRow(it, i, 'l')).join('')}` : `<div class="yc-empty small"><span>${svg(18, HEART_O, 'fill="none" stroke="currentColor" stroke-width="1.8"')}</span><b>No loved songs yet</b><small>Tap the heart on any song. ${esc(P.name)}’s hearts show up here too.</small></div>`}
+      ${recent.length ? `<div class="ytt-sub">played recently</div>${recent.map((it, i) => yttRow(it, i, 'h')).join('')}` : ''}`;
+  }
+  const au = YTS.results.map((it, i) => [it, i]).filter(([it]) => isAu(it.id)), yt = YTS.results.map((it, i) => [it, i]).filter(([it]) => !isAu(it.id));
+  return `${YTS.results.length ? `<div class="ytt-h">Results <button class="press" data-act="yttclearres">Clear</button></div>` : ''}
+    ${au.length ? `<div class="ytt-sub">full songs · free</div>${au.map(([it, i]) => yttRow(it, i, 'r')).join('')}` : ''}
+    ${yt.length ? `<div class="ytt-sub">youtube</div>${yt.map(([it, i]) => yttRow(it, i, 'r')).join('')}` : ''}
+    <div class="ytt-h">Up next <span>${q.queue.length ? plural(q.queue.length, 'song') : ''}</span></div>
+    ${q.queue.length ? q.queue.map((it, i) => yttRow(it, i, 'q')).join('') : `<p class="ytt-msg">Songs you add show up here for both of you.</p>`}`;
+}
+function paintYttPane() { const p = app.querySelector('#yttPane'); if (p) p.innerHTML = yttPaneHTML(); paintChat(S.yttTab === 'chat'); }
+yttView = function () {
+  const q = YTS.q, cur = yttCur(), pm = partnerMeta(), here = !!(pm && pm.ytt), on = !!pm, tab = S.yttTab || 'queue';
+  if (tab === 'chat') CHAT.unread = 0;
+  const playIco = q.playing ? I.pause(26) : I.play(26);
+  const stage = !cur ? `<div class="ytt-empty"><span class="ytt-empty-ico">${YTT_NOTE}</span><b>Nothing playing yet</b><span>Search a song or paste a YouTube link. ${esc(P.name)} hears it at the same moment.</span></div>`
+    : isAu(cur.id) ? `<div class="ytt-art"><div class="ytt-art-bg" style="background-image:url('${esc(cur.thumb || '')}')"></div><div class="ytt-art-img">${cur.thumb ? `<img src="${esc(cur.thumb)}" alt="">` : YTT_NOTE}</div></div>` : '';
+  const searchOff = !NET.online;
+  return `<div class="overlay ytt ${OPENED.ytt ? 'sheetUp' : ''}">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="ytt-top">
+      <button class="icon-btn press" data-act="yttclose" aria-label="Minimise">${I.chevD}</button>
+      <div class="ytt-head"><div class="ytt-title">listen online</div><div class="ytt-status ${here ? 'live' : on ? 'away' : ''}"><span class="dot"></span>${here ? esc(P.name) + ' is listening with you' : on ? esc(P.name) + ' is in the app, not here' : esc(P.name) + ' is offline'}</div></div>
+      ${cur ? heartBtn(cur.id, { title: cur.title || '', artist: cur.artist || '', thumb: cur.thumb || '', secs: cur.secs || 0 }, 'ytt-top-fav', 22) : '<span></span>'}
+    </div>
+    <div class="ytt-stage" id="yttStage"><div id="yttSlot" class="ytt-slot">${stage}</div></div>
+    <div class="ytt-now">
+      <div class="ytt-t ell">${cur ? esc(cur.title) : 'Pick a song to start'}</div>
+      <div class="ytt-a">${cur ? yttSrcTag(cur) + `<span class="ell">${esc(cur.artist || '')}</span>` : 'You both control the same player'}</div>
+      <input id="yttSeek" type="range" min="0" max="1" value="0" step="1" ${cur ? '' : 'disabled'} aria-label="Seek">
+      <div class="ytt-times"><span data-ytt-t>0:00</span><span data-ytt-d>–:––</span></div>
+      <div class="ytt-ctl">
+        <button class="press ses-ctl" data-act="yttprev" aria-label="Previous" ${cur ? '' : 'disabled'}>${I.prev(22)}</button>
+        <button class="press ses-play" data-act="ytttoggle" aria-label="${q.playing ? 'Pause' : 'Play'}" ${cur ? '' : 'disabled'}>${playIco}</button>
+        <button class="press ses-ctl" data-act="yttnext" aria-label="Next" ${q.index + 1 < q.queue.length ? '' : 'disabled'}>${I.next(22)}</button>
+      </div>
+      <div class="ytt-reacts" role="group" aria-label="Send ${esc(P.name)} a reaction">${REACTS.map(([k, c]) => `<button class="press" data-act="yreact" data-k="${k}" aria-label="Send ${k === 'heart' ? 'a heart' : k === 'fire' ? 'fire' : 'a star'}" style="color:${c}">${reactIco(k, 19)}</button>`).join('')}</div>
+    </div>
+    <div class="ytt-scroll">
+      <div class="ytt-search ${searchOff ? 'off' : ''}">${I.search(18)}
+        <input id="yttQ" type="search" placeholder="${searchOff ? 'Offline · search is paused' : 'Search, or paste a YouTube link'}" value="${esc(S.yttQ || '')}" autocomplete="off" enterkeyhint="search" ${searchOff ? 'disabled' : ''} aria-label="Search songs or paste a YouTube link">
+        <button class="press ${(S.yttQ || '').trim() ? 'on' : ''}" data-act="yttsearch" aria-label="Search" ${searchOff ? 'disabled' : ''}>${YTS.searching ? '<span class="dlg-spin"></span>' : 'Go'}</button>
+      </div>
+      ${!YTS.results.length && !YTS.searching && tab === 'queue' ? `<div class="ytt-ideas">${YTT_IDEAS.map(t => `<button class="press" data-act="yttidea" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${YTS.searchMsg ? `<p class="ytt-msg err" role="alert">${esc(YTS.searchMsg)}</p>` : ''}
+      <div class="ytt-tabs" role="tablist">
+        <button class="press ${tab === 'queue' ? 'on' : ''}" data-act="ytab" data-v="queue" role="tab" aria-selected="${tab === 'queue'}">Up next</button>
+        <button class="press ${tab === 'chat' ? 'on' : ''}" data-act="ytab" data-v="chat" role="tab" aria-selected="${tab === 'chat'}">Chat <i data-chat-badge class="${CHAT.unread ? 'on' : ''}">${CHAT.unread || ''}</i></button>
+        <button class="press ${tab === 'loved' ? 'on' : ''}" data-act="ytab" data-v="loved" role="tab" aria-selected="${tab === 'loved'}">Loved</button>
+      </div>
+      <div id="yttPane" class="ytt-pane ${tab}">${yttPaneHTML()}</div>
+      ${tab === 'chat' ? `<div class="yc-compose">
+        <label for="yChatIn" class="sr-only">Write to ${esc(P.name)}</label>
+        <input id="yChatIn" placeholder="say something about this song…" value="${esc(CHAT.draft || '')}" autocomplete="off" maxlength="500" enterkeyhint="send">
+        <button class="press ${(CHAT.draft || '').trim() ? 'on' : ''}" data-act="ychatsend" aria-label="Send">${icoSend}</button>
+      </div>` : `<p class="ytt-credit">Free songs from Audius · videos from YouTube</p>`}
+    </div>
+  </div>`;
+};
+yttCard = function () {
+  if (!paired()) return '';
+  const cur = yttCur(), pm = partnerMeta(), there = pm && pm.ytt;
+  return `<div class="px" style="margin-top:12px"><button class="press g-card" data-act="yttopen">
+    <span class="g-card-art ytt-card-art" aria-hidden="true">${YTT_NOTE}${CHAT.unread ? '<i class="g-dot"></i>' : ''}</span>
+    <span style="flex:1;min-width:0;text-align:left"><b>Listen online together</b><small class="ell">${there ? esc(P.name) + ' is in there now · join' : cur && YTS.q.playing ? 'Playing · ' + esc(cur.title) : CHAT.unread ? plural(CHAT.unread, 'new message') + ' from ' + esc(P.name) : `Search any song and play it in sync with ${esc(P.name)}`}</small></span>
+    <span class="g-card-go">Open</span>
+  </button></div>`;
+};
+function floatReact(kind, mine) {
+  let layer = !S.yttOpen && app.querySelector('#stage');
+  const st = S.yttOpen && app.querySelector('#yttStage');
+  if (st) {   // above the video, which sits on top of the screen
+    const r = st.getBoundingClientRect(); layer = document.createElement('div'); layer.className = 'react-fixed';
+    layer.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.appendChild(layer); setTimeout(() => layer.remove(), 2200);
+  }
+  if (!layer) { layer = document.createElement('div'); layer.className = 'react-layer'; app.appendChild(layer); setTimeout(() => layer.remove(), 1800); }
+  const color = (REACTS.find(r => r[0] === kind) || [, '#E04A6A'])[1];
+  for (let n = 0; n < (mine ? 1 : 3); n++) {
+    const el = document.createElement('span'); el.className = 'react-pop';
+    el.style.cssText = `left:${18 + Math.random() * 64}%;color:${color};animation-delay:${n * 120}ms;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;--r:${(Math.random() * 40 - 20).toFixed(0)}deg`;
+    el.innerHTML = reactIco(kind, mine ? 20 : 24) + (!mine && n === 0 ? `<i>${esc(P.ini)}</i>` : '');
+    layer.appendChild(el); setTimeout(() => el.remove(), 1700 + n * 120);
+  }
+}
+const _remoteReact0 = remoteReact;
+remoteReact = function (kind) {
+  if (!kind) return;
+  if (S.yttOpen) { floatReact(kind, false); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} return; }
+  _remoteReact0(kind);
+};
+function sendReact(kind) {
+  floatReact(kind, true);
+  bcast('react', { kind });
+  const pm = partnerMeta(), cur = yttCur();
+  if (!pm) pushPartner('react', { kind, title: cur ? cur.title : '' }, 60 * 1000);
+}
+
+/* =====================================================================
+   8. MOTION: springs, drag-to-dismiss with rubber-banding, exits that animate
+   ===================================================================== */
+const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAB_ORDER = ['home', 'songs', 'upload'];
+const _render0 = render;
+render = function () {
+  const prevTab = last.tab;
+  _render0();
+  if (!onboarding()) {
+    if (prevTab && prevTab !== S.tab && !REDUCED()) { const scr = app.querySelector('.scroll > .screen'); if (scr) scr.classList.add(TAB_ORDER.indexOf(S.tab) > TAB_ORDER.indexOf(prevTab) ? 'from-r' : 'from-l'); }
+    if (S.notifHelp) app.insertAdjacentHTML('beforeend', notifHelpDialog());
+    if (S.editName && S.profile) app.insertAdjacentHTML('beforeend', editNameDialog());
+    if (S.game && S.gWait) paintGameWait();
+    if (S.yttOpen && S.yttTab === 'chat') { const sc = app.querySelector('.ytt-scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }
+  } else if (OB.step === 'code') paintOtp();
+  paintNet();
+};
+/* closing animates out instead of vanishing */
+const CLOSE_ACTS = new Set(['close', 'closeprofile', 'closeinvite', 'sheetclose', 'yttclose', 'plmenuclose', 'renameno', 'editnameno', 'notifhelpno', 'deleteacctno', 'delbackdrop', 'closeall', 'closenotes']);
+let closing = false;
+app.addEventListener('click', e => {
+  if (closing || REDUCED()) return;
+  const b = e.target.closest('[data-act]'); if (!b || !CLOSE_ACTS.has(b.dataset.act)) return;
+  const dlg = b.closest('.dlg-wrap');
+  const sheet = dlg ? dlg.querySelector('.dlg') : (b.closest('.overlay, .note-sheet') || (b.closest('.sheet-wrap') && b.closest('.sheet-wrap').querySelector('.note-sheet')));
+  if (!sheet || (b.dataset.act === 'close' && S.notesOpen) || (S.deleting && /^del|^deleteacct/.test(b.dataset.act))) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  closing = true;
+  sheet.classList.add(dlg ? 'dlg-out' : 'sheet-out');
+  const wrap = b.closest('.sheet-wrap, .dlg-wrap'); if (wrap) wrap.classList.add('wrap-out');
+  if (sheet.classList.contains('ytt')) yttHost.classList.add('ytt-hide');
+  setTimeout(() => {
+    yttHost.classList.remove('ytt-hide');
+    closing = true; try { b.click(); } finally { closing = false; }
+    if (sheet.isConnected) { sheet.classList.remove('sheet-out', 'dlg-out'); if (wrap) wrap.classList.remove('wrap-out'); }   // it didn't close after all
+  }, dlg ? 150 : 230);
+  setTimeout(() => { closing = false; }, 600);
+}, true);
+/* pull a sheet down to close it; it stretches like rubber if you pull the wrong way */
+(function dragToDismiss() {
+  let st = null;
+  const SHEETS = '.note-sheet, .overlay.pl, .overlay.ses, .overlay.ytt, .overlay.letters';
+  const closer = sh => sh.querySelector('[data-act="close"],[data-act="yttclose"],[data-act="closeall"]') || (sh.closest('.sheet-wrap') && sh.closest('.sheet-wrap').querySelector('.sheet-backdrop'));
+  app.addEventListener('pointerdown', e => {
+    if (REDUCED() || e.button > 0) return;
+    const sh = e.target.closest(SHEETS); if (!sh || S.game) return;
+    if (e.target.closest('input, textarea, select, canvas, [data-act="seek"], .sw-row, #yttSlot, .stage-box')) return;
+    const r = sh.getBoundingClientRect(), y = e.clientY - r.top;
+    const isOverlay = sh.classList.contains('overlay');
+    const sc = e.target.closest('.ytt-scroll, .letters-scroll, .notes-wrap, #notes, .scroll, .yc-list, .pick-list');
+    if (isOverlay && y > 96) return;                                  // full screens: drag from the top
+    if (!isOverlay && sc && sc.scrollTop > 0) return;                   // a list that's scrolled: let it scroll
+    st = { sh, x0: e.clientX, y0: e.clientY, t0: performance.now(), dy: 0, on: false, id: e.pointerId, bd: sh.closest('.sheet-wrap') && sh.closest('.sheet-wrap').querySelector('.sheet-backdrop'), h: r.height };
+  }, { passive: true });
+  app.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+    if (!st.on) { if (Math.abs(dy) < 8 || Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) > 14) st = null; return; } st.on = true; st.sh.classList.add('dragging'); if (st.sh.classList.contains('ytt')) yttHost.classList.add('ytt-hide'); }
+    st.dy = dy;
+    const y = dy > 0 ? dy : -Math.pow(-dy, .62);                     // pulling up only stretches a little
+    st.sh.style.transform = `translateY(${y}px)`;
+    if (st.bd) st.bd.style.opacity = String(Math.max(0, 1 - dy / (st.h * .9)));
+  }, { passive: true });
+  const end = e => {
+    if (!st) return; const s = st; st = null;
+    if (!s.on) return;
+    const v = s.dy / Math.max(1, performance.now() - s.t0);
+    s.sh.classList.remove('dragging');
+    if (s.dy > Math.min(140, s.h * .28) || (v > .55 && s.dy > 30)) {
+      s.sh.style.transition = 'transform .24s cubic-bezier(.3,.7,.4,1)'; s.sh.style.transform = 'translateY(105%)';
+      if (s.bd) { s.bd.style.transition = 'opacity .24s'; s.bd.style.opacity = '0'; }
+      const c = closer(s.sh);
+      setTimeout(() => { yttHost.classList.remove('ytt-hide'); closing = true; if (c) c.click(); else { s.sh.style.transform = ''; } closing = false; }, 230);
+    } else {
+      s.sh.style.transition = 'transform .55s var(--spring-soft)'; s.sh.style.transform = '';
+      if (s.bd) { s.bd.style.transition = 'opacity .3s'; s.bd.style.opacity = ''; }
+      setTimeout(() => { s.sh.style.transition = ''; yttHost.classList.remove('ytt-hide'); if (S.yttOpen) ytPlace(); }, 560);
+    }
+    const kill = ev => { ev.stopPropagation(); ev.preventDefault(); }; app.addEventListener('click', kill, { capture: true, once: true }); setTimeout(() => app.removeEventListener('click', kill, true), 50);
+  };
+  app.addEventListener('pointerup', end); app.addEventListener('pointercancel', end);
+})();
+
+/* =====================================================================
+   9. ACTIONS for everything above
+   ===================================================================== */
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const d = b.dataset;
+  switch (d.act) {
+    case 'obsendcode': obSendCode(false); break;
+    case 'obresendcode': obSendCode(true); break;
+    case 'obverify': obVerify(); break;
+    case 'obsavename': obSaveName(); break;
+    case 'obinvbad': setPending(null); OB.invite = null; obGo('email'); break;
+    case 'cmode': {
+      const id = app.querySelector('#obPContact') ? 'obPContact' : 'invContact';
+      OB.form = OB.form || {}; OB.form.pcontact = ((document.getElementById(id) || {}).value || '').trim();
+      OB.form.cmode = d.v; OB.form.obCErr = OB.form.invCErr = ''; render();
+      setTimeout(() => { const i = document.getElementById(id); if (i) i.focus(); }, 30); break;
+    }
+    case 'fav': toggleFav(d.ref, b); break;
+    case 'ytab': S.yttTab = d.v; if (d.v === 'chat') CHAT.unread = 0; render(); if (d.v === 'chat') { const sc = app.querySelector('.ytt-scroll'); if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' }); setTimeout(() => { const i = app.querySelector('#yChatIn'); if (i && matchMedia('(pointer:fine)').matches) i.focus({ preventScroll: true }); }, 350); } break;
+    case 'ychatsend': sendChat(); break;
+    case 'yreact': sendReact(d.k); break;
+    case 'yttlovenow': case 'yttloveend': { const it = yttItemOf(d.ref) || FAV.items[d.ref]; if (it) yttAdd({ id: d.ref, title: it.title, artist: it.artist, thumb: it.thumb, secs: it.secs, titleOk: true }, d.act === 'yttlovenow' ? 'now' : 'end'); break; }
+    case 'notifhelp': S.notifHelp = true; render(); break;
+    case 'notifhelpno': S.notifHelp = false; render(); break;
+    case 'editname': S.editName = true; S.myNameDraft = null; render(); setTimeout(() => { const i = document.getElementById('myNameIn'); if (i) { i.focus(); i.select(); } }, 60); break;
+    case 'editnameno': S.editName = false; render(); break;
+    case 'editnamesave': saveMyName(); break;
+  }
+});
+app.addEventListener('input', e => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'obOtp') {
+    const clean = v.replace(/\D/g, '').slice(0, 6); if (clean !== v) e.target.value = clean;
+    OB.otp = clean; if (OB.err) { OB.err = ''; const er = app.querySelector('.ob-err'); if (er) er.remove(); }
+    paintOtp();
+    if (clean.length === 6) setTimeout(() => obVerify(clean), 120);
+  }
+  if (id === 'obPContact' || id === 'invContact') { const k = id === 'obPContact' ? 'obCErr' : 'invCErr'; if (OB.form && OB.form[k]) { OB.form[k] = ''; const f = e.target.closest('.ph-field'); const er = f && f.querySelector('.field-err'); if (er) er.remove(); const w = f && f.querySelector('.ph-wrap'); if (w) w.classList.remove('bad'); } }
+  if (id === 'yChatIn') { CHAT.draft = v; const b = app.querySelector('.yc-compose button'); if (b) b.classList.toggle('on', !!v.trim()); }
+  if (id === 'yttQ') { const b = app.querySelector('.ytt-search button'); if (b) b.classList.toggle('on', !!v.trim()); }
+  if (id === 'myNameIn') S.myNameDraft = v;
+});
+app.addEventListener('change', e => {
+  if (/^(obPContact|invContact)CC$/.test(e.target.id)) { OB.form = OB.form || {}; OB.form.cc = e.target.value; const inp = document.getElementById(e.target.id.slice(0, -2)); OB.form.pcontact = inp ? inp.value : OB.form.pcontact; render(); setTimeout(() => { const i = document.getElementById(e.target.id.slice(0, -2)); if (i) i.focus(); }, 30); }
+});
+app.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (onboarding()) {
+    if (OB.step === 'email' && e.target.id === 'obEmail') { e.preventDefault(); e.stopImmediatePropagation(); obSendCode(false); }
+    if (OB.step === 'code' && e.target.id === 'obOtp') { e.preventDefault(); e.stopImmediatePropagation(); obVerify(); }
+    if (OB.step === 'name' && e.target.id === 'obName') { e.preventDefault(); e.stopImmediatePropagation(); obSaveName(); }
+    return;
+  }
+  if (e.target.id === 'yChatIn') { e.preventDefault(); sendChat(); }
+  if (e.target.id === 'myNameIn') { e.preventDefault(); saveMyName(); }
+}, true);
+app.addEventListener('mousedown', e => { if (e.target.closest('[data-act="ychatsend"],[data-act="sendses"]')) e.preventDefault(); });
+
+/* hearts on library songs: in the player, and a Loved list in Our Songs */
+const _player0 = player;
+player = function (anim) {
+  const s = song(S.curId);
+  return _player0(anim).replace('<div class="pl-info">', `<div class="pl-info has-fav">${s && s.id ? heartBtn(songRef(s.id), null, 'pl-fav', 24) : ''}`);
+};
+const _listRows0 = listRows;
+listRows = function () {
+  if (S.lib !== 'loved') return _listRows0();
+  const ids = ALL.filter(id => favMine(songRef(id)) || favTheirs(songRef(id)));
+  if (!ids.length) return `<div class="lib-empty"><span style="color:#E04A6A;display:flex">${svg(44, HEART_O, 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"')}</span>
+    <div class="lib-empty-t">Nothing loved yet</div><p>Tap the heart in the player on a song you love. ${paired() ? esc(P.name) + '’s hearts show up here too.' : ''}</p></div>`;
+  return ids.map((id, n) => songRow(id, n)).join('').replace(/data-act="play" data-id="([^"]+)"/g, 'data-act="play" data-id="$1" data-ctx="Loved"');
+};
+const _songsScreen0 = songsScreen;
+songsScreen = function () {
+  const n = ALL.filter(id => favMine(songRef(id)) || favTheirs(songRef(id))).length;
+  return _songsScreen0().replace(/(<button class="press [^"]*" data-act="libtab" data-v="playlists"[^>]*>Playlists <span>\d+<\/span><\/button>)/,
+    `$1<button class="press ${S.lib === 'loved' ? 'on' : ''}" data-act="libtab" data-v="loved" role="tab" aria-selected="${S.lib === 'loved'}">Loved <span>${n}</span></button>`);
+};
+const _openFromPing0 = openFromPing;
+openFromPing = function (what) {
+  if (what === 'online' && !onboarding()) { S.showAll = false; S.overlay = null; S.yttOpen = true; S.yttTab = 'chat'; CHAT.unread = 0; render(); yttEnsurePlayer(); yttHello(); trackMe(); setTimeout(yttApply, 50); return; }
+  _openFromPing0(what);
+};
+
+/* notifications go through humm..'s own server (no Supabase function to set up) */
+pushPartner = function (type, extra, gapMs) {
+  if (!cloudOn() || !CLOUD.partner || !uid()) return;
+  if (gapMs && pushLast[type] && Date.now() - pushLast[type] < gapMs) return;
+  pushLast[type] = Date.now();
+  const body = JSON.stringify(Object.assign({ type }, extra || {}));
+  (async () => {
+    try {
+      const { data } = await CLOUD.sb.auth.getSession();
+      const tok = data && data.session && data.session.access_token; if (!tok) return;
+      const r = await fetch('/api/notify', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body, keepalive: true });
+      if ((r.status === 404 || r.status === 503) && CLOUD.sb.functions) CLOUD.sb.functions.invoke('notify', { body: JSON.parse(body) }).catch(() => {});
+    } catch (e) {}
+  })();
+};
+
+/* small language fixes */
+const _flash0 = flash;
+flash = function (msg, quiet) { _flash0(String(msg || '').replace(/\b1 songs\b/g, '1 song').replace(/\b0 min together\b/g, 'no time together yet'), quiet); };
 
 render();
 cloudStart();

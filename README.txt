@@ -1,9 +1,11 @@
 humm.. : what's in this folder
 
-Upload everything here to GitHub (Vercel deploys it):
-  index.html, sw.js, manifest*.webmanifest, icon / badge pngs.
-supabase-setup.sql is for the Supabase SQL Editor (not needed on Vercel, harmless if uploaded).
+Vercel deploys this repo automatically on every push.
+  index.html, sw.js, manifests, icons ......... the app
+  api/search.js ............................... song search (Audius, + YouTube when YT_API_KEY is set)
+  api/notify.js + package.json ................ phone notifications (keys are set in Vercel, not here)
+  supabase-setup.sql .......................... the full database (run in Supabase SQL Editor)
+  supabase-v17.sql ............................ just the v17 update (favourites, history, chat, storage meter)
+  email/ ...................................... email templates to paste into Supabase → Auth → Emails
 
-Phone notifications also need the small "notify" function in Supabase.
-The steps (and your secret keys) are in "notifications-setup.txt", which is sent separately.
-Never upload notifications-setup.txt to GitHub.
+Never upload notifications-setup.txt (it has the private key) to GitHub.

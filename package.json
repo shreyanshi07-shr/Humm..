@@ -1,0 +1,7 @@
+{
+  "name": "humm",
+  "private": true,
+  "description": "humm.. music for two",
+  "engines": { "node": ">=18" },
+  "dependencies": { "web-push": "^3.6.7" }
+}
