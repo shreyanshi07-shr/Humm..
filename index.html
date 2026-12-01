@@ -1506,6 +1506,12 @@ html,body{overflow:hidden;overscroll-behavior:none}
   .screen,.screen.from-r,.screen.from-l,.sheetUp,.dlg,.toast,.net-bar,.yc,.otp-box.pop,.fav-btn.pop svg,.screen .list-card > *,.ytt-pane > .ytt-row,.store-bar i,.react-pop{animation-duration:.01ms!important;animation-delay:0ms!important}
   .press,.press:active{transition:none!important;transform:none!important}
 }
+.ys-artists{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.ys-artists::-webkit-scrollbar{display:none}
+.ys-artists button{flex-shrink:0;height:36px;padding:0 14px;border-radius:18px;background:#F2F2F5;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.ys-note{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#FFF6E8;color:#7A4B0E;font-size:12.5px;line-height:1.45}
+.ys-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin:8px 0 4px;border-radius:14px;border:1.5px solid #E2E3E8;font-size:13.5px;font-weight:600;color:var(--accent)}
+.ytt-row:not(:has(.ytt-th.sq)) .ytt-th{aspect-ratio:16/9;width:76px;height:auto}
 </style>
 <script>
 /* paint the splash in the saved colour before anything shows */
@@ -5044,7 +5050,7 @@ function yttView() {
 /* ---------- app updates: notice a new version on the server and offer a one-tap update ----------
    No version numbers to remember: we compare the app file on the server with the one that's running. */
 const UPD = { base: null, busy: false, seen: null };
-var BUILD = '2026-12-01T23:46:27+05:30';   // stamped every time a new version is made
+var BUILD = '2026-12-02T01:03:28+05:30';   // stamped every time a new version is made
 function buildLabel() { return (() => { const d = new Date(BUILD); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); })(); }
 async function appFingerprint() {
   const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' });
@@ -6805,6 +6811,53 @@ pushPartner = function (type, extra, gapMs) {
 /* small language fixes */
 const _flash0 = flash;
 flash = function (msg, quiet) { _flash0(String(msg || '').replace(/\b1 songs\b/g, '1 song').replace(/\b0 min together\b/g, 'no time together yet'), quiet); };
+
+/* ----- search: every artist and music video on YouTube first, free full songs after, more on demand ----- */
+const YSR = { artists: [], next: '', q: '', yt: true, err: '', more: false };
+yttSearch = async function (text, more) {
+  text = (text != null ? text : (S.yttQ || '')).trim(); if (!text) return;
+  const id = yttIdFrom(text);
+  if (id) {
+    const it = { id, title: 'YouTube video', artist: '', thumb: yttThumb(id) };
+    try { const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id)); if (r.ok) { const j = await r.json(); it.title = j.title || it.title; it.artist = j.author_name || ''; it.titleOk = true; } } catch (e) {}
+    YTS.results = [it]; YSR.artists = []; YSR.next = ''; YTS.searchMsg = ''; S.yttQ = ''; S.yttTab = 'queue'; render(); return;
+  }
+  if (more) { if (!YSR.next || YSR.more) return; YSR.more = true; paintYttPane(); }
+  else { YTS.searching = true; YTS.searchMsg = ''; S.yttQ = text; S.yttTab = 'queue'; render(); }
+  try {
+    if (!/^https?:$/.test(location.protocol)) throw new Error('offline-file');
+    const r = await fetch('/api/search?q=' + encodeURIComponent(text) + (more ? '&page=' + encodeURIComponent(YSR.next) : ''));
+    if (!r.ok) throw new Error('search ' + r.status);
+    const j = await r.json();
+    const got = (j.results || []).map(x => Object.assign({ titleOk: true }, x));
+    if (more) { const have = new Set(YTS.results.map(x => x.id)); YTS.results = YTS.results.concat(got.filter(x => !have.has(x.id))); }
+    else { YTS.results = got; YSR.artists = j.artists || []; YSR.q = text; }
+    YSR.next = j.next || ''; YSR.yt = !!j.youtube; YSR.err = j.ytError || '';
+    YTS.searchMsg = YTS.results.length ? '' : 'Nothing found. Try the song or singer’s name, or paste a YouTube link';
+  } catch (e) {
+    if (!more) YTS.results = [];
+    YTS.searchMsg = e.message === 'offline-file' ? 'Search works on humm-amber.vercel.app. Here you can paste a YouTube link' : isOffline(e) ? 'You’re offline. Search comes back when you are' : 'Search didn’t work. Try again in a moment';
+  }
+  YTS.searching = false; YSR.more = false; render();
+};
+const _yttPaneHTML0 = yttPaneHTML;
+yttPaneHTML = function () {
+  if ((S.yttTab || 'queue') !== 'queue' || !YTS.results.length) return _yttPaneHTML0();
+  const q = YTS.q, rows = YTS.results.map((it, i) => [it, i]);
+  const yt = rows.filter(([it]) => !isAu(it.id)), au = rows.filter(([it]) => isAu(it.id));
+  const note = YSR.err === 'no_key' ? `<div class="ys-note">YouTube isn’t connected yet, so only free songs show. Once it’s on, every artist and music video shows up here.</div>`
+    : /quota/i.test(YSR.err) ? `<div class="ys-note">YouTube’s search limit for today is used up (it resets around 1:30 pm). Pasting a YouTube link still works.</div>`
+    : YSR.err ? `<div class="ys-note">YouTube search didn’t answer. Free songs below; try again in a moment.</div>` : '';
+  return `<div class="ytt-h">Results <button class="press" data-act="yttclearres">Clear</button></div>
+    ${YSR.artists.length ? `<div class="ys-artists" role="list" aria-label="Artists">${YSR.artists.map(a => `<button class="press" role="listitem" data-act="yttidea" data-q="${esc(a)}">${esc(a)}</button>`).join('')}</div>` : ''}
+    ${note}
+    ${yt.length ? `<div class="ytt-sub">music videos · youtube</div>${yt.map(([it, i]) => yttRow(it, i, 'r')).join('')}` : ''}
+    ${YSR.next ? `<button class="press ys-more" data-act="yttmore">${YSR.more ? '<span class="dlg-spin"></span> Loading…' : 'Show more videos'}</button>` : ''}
+    ${au.length ? `<div class="ytt-sub">full songs · free</div>${au.map(([it, i]) => yttRow(it, i, 'r')).join('')}` : ''}
+    <div class="ytt-h">Up next <span>${q.queue.length ? plural(q.queue.length, 'song') : ''}</span></div>
+    ${q.queue.length ? q.queue.map((it, i) => yttRow(it, i, 'q')).join('') : `<p class="ytt-msg">Songs you add show up here for both of you.</p>`}`;
+};
+app.addEventListener('click', e => { const b = e.target.closest('[data-act="yttmore"]'); if (b) yttSearch(YSR.q, true); });
 
 render();
 cloudStart();
