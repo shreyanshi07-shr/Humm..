@@ -3773,7 +3773,7 @@ const cloudErr = (e, fallback) => {
   if (/Email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link';
   if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again';
   if (/Password should be/i.test(m)) return 'Use at least 6 characters for your password';
-  if (/fetch|network|Failed to|Load failed/i.test(m)) return 'You seem to be offline. Check your connection';
+  if (/fetch|network|Failed to|Load failed/i.test(m)) return navigator.onLine === false ? 'You seem to be offline. Check your connection' : 'Can’t reach humm..’s server right now. Try again in a minute';
   if (/maximum allowed size|Payload too large|entity too large|\b413\b/i.test(m)) return 'That file is too big to upload. Songs can be up to 30 MB';
   if (/quota|storage.*(full|limit)|exceeded/i.test(m)) return 'Song storage is full (the free 1 GB). Remove a few songs to add more';
   if (/JWT expired|invalid JWT|not signed in/i.test(m)) return 'You were signed out. Log in again';
@@ -5044,7 +5044,7 @@ function yttView() {
 /* ---------- app updates: notice a new version on the server and offer a one-tap update ----------
    No version numbers to remember: we compare the app file on the server with the one that's running. */
 const UPD = { base: null, busy: false, seen: null };
-var BUILD = '2026-12-01T23:39:13+05:30';   // stamped every time a new version is made
+var BUILD = '2026-12-01T23:46:27+05:30';   // stamped every time a new version is made
 function buildLabel() { return (() => { const d = new Date(BUILD); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); })(); }
 async function appFingerprint() {
   const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' });
@@ -5990,6 +5990,14 @@ loadInviteInfo = async function (code) {
 const _afterSignIn0 = afterSignIn;
 afterSignIn = async function (user, quiet) {
   if (!user) return;
+  if (quiet && navigator.onLine !== false) {   // a saved sign-in from an account that no longer exists (database reset): start fresh
+    try {
+      const { error } = await CLOUD.sb.auth.getUser();
+      if (error && !isOffline(error) && /JWT|sub claim|not found|does not exist|invalid|session/i.test((error.message || '') + ' ' + (error.code || '')) && [401, 403, 404].includes(+error.status)) {
+        await signOutAll(true); flash('That account no longer exists · sign in to start fresh'); return;
+      }
+    } catch (e) {}
+  }
   CLOUD.user = user; obxLoad();
   if (!OB.nameDone) {
     try {
