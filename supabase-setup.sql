@@ -428,4 +428,30 @@ do $$ begin
   begin alter publication supabase_realtime add table public.chat;      exception when duplicate_object then null; end;
 end $$;
 
+-- ---------- sign-in hand-over: the email link opened in a browser passes the sign-in to the installed app ----------
+-- The browser leaves a sealed (encrypted) box here; only the app that asked for the link can open it. Boxes expire in 15 minutes.
+create table if not exists public.auth_handoff (
+  id         text primary key check (char_length(id) between 16 and 64),
+  payload    jsonb not null,
+  created_at timestamptz not null default now()
+);
+alter table public.auth_handoff enable row level security;   -- no direct access at all: only through the two functions below
+create or replace function public.put_handoff(p_id text, p_payload jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if char_length(p_payload::text) > 8000 then raise exception 'too big'; end if;
+  delete from public.auth_handoff where created_at < now() - interval '15 minutes';
+  insert into public.auth_handoff(id, payload) values (p_id, p_payload)
+  on conflict (id) do update set payload = excluded.payload, created_at = now();
+end $$;
+create or replace function public.claim_handoff(p_id text) returns jsonb
+language sql security definer set search_path = public as $$
+  delete from public.auth_handoff where id = p_id and created_at > now() - interval '15 minutes' returning payload
+$$;
+revoke all on function public.put_handoff(text, jsonb) from public, anon;
+grant execute on function public.put_handoff(text, jsonb) to authenticated;
+revoke all on function public.claim_handoff(text) from public;
+grant execute on function public.claim_handoff(text) to anon, authenticated;
+
 notify pgrst, 'reload schema';

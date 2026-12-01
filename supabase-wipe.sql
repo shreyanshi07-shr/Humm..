@@ -8,7 +8,7 @@
 do $$
 declare t text;
 begin
-  foreach t in array array['chat','plays','favorites','couple_state','playlist_songs','playlists','notes','songs','push_subscriptions','couples','profiles'] loop
+  foreach t in array array['auth_handoff','chat','plays','favorites','couple_state','playlist_songs','playlists','notes','songs','push_subscriptions','couples','profiles'] loop
     if to_regclass('public.' || t) is not null then execute format('truncate table public.%I cascade', t); end if;
   end loop;
   delete from auth.users;

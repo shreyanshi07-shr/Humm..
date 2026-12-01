@@ -1512,6 +1512,20 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .ys-note{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#FFF6E8;color:#7A4B0E;font-size:12.5px;line-height:1.45}
 .ys-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin:8px 0 4px;border-radius:14px;border:1.5px solid #E2E3E8;font-size:13.5px;font-weight:600;color:var(--accent)}
 .ytt-row:not(:has(.ytt-th.sq)) .ytt-th{aspect-ratio:16/9;width:76px;height:auto}
+.inv-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:#FDECEF;color:#C23A5B;font-size:12.5px;font-weight:600;animation:v17Pop .45s var(--spring)}
+.sent-doodle{display:flex;justify-content:center}.sent-doodle .mail-doodle{width:120px;height:auto}
+.sent-wait{display:inline-flex;align-items:center;gap:8px;margin:16px auto 0;padding:8px 14px;border-radius:999px;background:#F2F2F5;color:#55596A;font-size:12.5px;font-weight:600}
+a.ob-btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.handed-tick{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#E7F6EE;color:#1F8A55;display:flex;align-items:center;justify-content:center;animation:v17Pop .6s var(--spring)}
+.handed-tick svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:v17Draw .5s .2s ease-out forwards}
+@keyframes v17Draw{to{stroke-dashoffset:0}}
+.code-wrap{display:flex;align-items:center;border:1.5px solid #E2E3E8;border-radius:14px;background:#fff;padding:0 14px;transition:border-color .2s,box-shadow .2s}
+.code-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+.code-wrap.ok{border-color:#2EAA6E}.code-wrap.bad{border-color:#D9443B}
+.code-pre{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:#7C8190;letter-spacing:.06em}
+.code-wrap .code-input{flex:1;min-width:0;text-align:left!important;border:0!important;box-shadow:none!important;outline:0;background:transparent;padding:14px 0 14px 2px;font-family:'DM Mono',monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.jc-msg{min-height:20px;margin-top:8px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;color:#55596A}
+.jc-msg.ok{color:#1F8A55;animation:fadeUp .4s var(--spring-soft) both}.jc-msg.bad{color:#B4342D;font-weight:500}
 </style>
 <script>
 /* paint the splash in the saved colour before anything shows */
@@ -1818,8 +1832,8 @@ function onboardView() {
           <path d="M-20 194h340" stroke-width="1.2"/>
         </svg>
       </div>
-      <h1 class="ob-h">How far apart<br>are you two?</h1>
-      <p class="ob-p left">We use your location only to show the distance and your local times, like “6,710 km apart”. We never show your exact spot.</p>
+      <h1 class="ob-h">${CLOUD.partner ? `You’re connected<br>with ${esc(P.name)}` : 'How far apart<br>are you two?'}</h1>
+      <p class="ob-p left">${CLOUD.partner ? 'One last thing: share your location so you can both see how far apart you are and each other’s local time. We never show your exact spot.' : 'We use your location only to show the distance and your local times, like “6,710 km apart”. We never show your exact spot.'}</p>
       ${err}
       ${OB.locFailed ? `<div class="ob-or"><span>or pick your city</span></div>
       <label class="sr-only" for="obCity">Search cities</label>
@@ -3144,7 +3158,7 @@ function render() {
     }
     if (!audio.paused) audio.pause();
     app.classList.remove('is-playing');
-    if (fid && !changed) { const f = document.getElementById(fid); if (f) { f.focus(); if (f.setSelectionRange && f.value) f.setSelectionRange(f.value.length, f.value.length); } }
+    if (fid && !changed) { const f = document.getElementById(fid); if (f) { f.focus(); if (f.setSelectionRange && f.value) try { f.setSelectionRange(f.value.length, f.value.length); } catch (_) {} } }
     last = { tab: null, overlay: null, ob: OB.step };
     if (typeof ytPlace === 'function') ytPlace();
     return;
@@ -3168,7 +3182,7 @@ function render() {
   const setStuck = () => app.classList.toggle('stuck', sc.scrollTop > 8);
   sc.addEventListener('scroll', setStuck, { passive: true }); setStuck();
   const notesEl = app.querySelector('#notes'); if (notesEl) notesEl.scrollTop = notesEl.scrollHeight;
-  if (focusId) { const f = document.getElementById(focusId); if (f && f.focus) { f.focus(); if (f.setSelectionRange && f.value) f.setSelectionRange(f.value.length, f.value.length); } }
+  if (focusId) { const f = document.getElementById(focusId); if (f && f.focus) { f.focus(); if (f.setSelectionRange && f.value) try { f.setSelectionRange(f.value.length, f.value.length); } catch (_) {} } }
   last = { tab: S.tab, overlay: S.overlay, notes: S.notesOpen, profile: S.profile, all: S.showAll, invite: S.inviteSheet, pl: plSheetOpen(), upd: S.updateReady, game: !!S.game, ytt: !!S.yttOpen };
   saveState(); ytPlace();
   if (OPENED.profile) countUp(app.querySelector('.pd-km b[data-count]'));
@@ -3845,9 +3859,9 @@ async function afterSignIn(user, quiet) {
     if (cached && cached.me && cached.me.loc) { enterApp(); flash('You’re offline · showing what’s saved on this phone'); return; }
     OB.step = 'login'; OB.err = cloudErr(e, 'Couldn’t reach humm.. Try again in a moment'); render(); return;
   }
-  if (CLOUD.me.lat == null) { OB.acc = acct.load(); OB.step = 'location'; render(); return; }
   const code = pendingJoin();
-  if (code && !CLOUD.partner) { await doJoin(code); return; }
+  if (code && !CLOUD.partner) { await doJoin(code); return; }      // pair first: it's the whole point of the link
+  if (CLOUD.me.lat == null) { OB.acc = acct.load(); OB.step = 'location'; render(); return; }
   if (code) setPending(null);
   if (!CLOUD.partner && !CLOUD.couple.invite_name && !isOnboarded()) { OB.acc = acct.load(); OB.step = 'invite'; render(); return; }
   if (!CLOUD.partner && CLOUD.couple.invite_name && !isOnboarded()) { OB.acc = acct.load(); OB.step = 'waiting'; render(); return; }
@@ -5050,7 +5064,7 @@ function yttView() {
 /* ---------- app updates: notice a new version on the server and offer a one-tap update ----------
    No version numbers to remember: we compare the app file on the server with the one that's running. */
 const UPD = { base: null, busy: false, seen: null };
-var BUILD = '2026-12-02T01:03:28+05:30';   // stamped every time a new version is made
+var BUILD = '2026-12-02T01:28:45+05:30';   // stamped every time a new version is made
 function buildLabel() { return (() => { const d = new Date(BUILD); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); })(); }
 async function appFingerprint() {
   const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' });
@@ -5362,7 +5376,9 @@ async function doJoin(code) {
   setPending(null);
   try { await loadCouple(); } catch (e) {}
   markOnboarded();
-  OB.fromApp = false; OB.step = 'connected'; render();
+  OB.fromApp = false; OB.acc = acct.load();
+  OB.step = CLOUD.me && CLOUD.me.lat == null ? 'location' : 'connected'; render();
+  if (OB.step === 'location') flash(`You’re connected with ${P.name} ♡`);
   pushPartner('joined');
   phoneNotify && phoneNotify(`You and ${P.name} are connected`, 'Say hi with a little note', 'msg');
 }
@@ -6756,7 +6772,6 @@ app.addEventListener('change', e => {
 app.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (onboarding()) {
-    if (OB.step === 'email' && e.target.id === 'obEmail') { e.preventDefault(); e.stopImmediatePropagation(); obSendCode(false); }
     if (OB.step === 'code' && e.target.id === 'obOtp') { e.preventDefault(); e.stopImmediatePropagation(); obVerify(); }
     if (OB.step === 'name' && e.target.id === 'obName') { e.preventDefault(); e.stopImmediatePropagation(); obSaveName(); }
     return;
@@ -6858,6 +6873,294 @@ yttPaneHTML = function () {
     ${q.queue.length ? q.queue.map((it, i) => yttRow(it, i, 'q')).join('') : `<p class="ytt-msg">Songs you add show up here for both of you.</p>`}`;
 };
 app.addEventListener('click', e => { const b = e.target.closest('[data-act="yttmore"]'); if (b) yttSearch(YSR.q, true); });
+
+/* =====================================================================
+   SIGN IN WITH A LINK ONLY (no passwords, no codes) · the installed app
+   gets signed in even when the email opens the link in a browser.
+   How: the app makes a one-time key pair and puts the public half in the
+   link. The browser that opens the link seals the sign-in with it and
+   leaves it in a drop box; only the app that asked can open it.
+   ===================================================================== */
+const HO_KEY = 'humm-handoff';
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const hoLoad = () => { try { return JSON.parse(localStorage.getItem(HO_KEY) || '[]'); } catch (e) { return []; } };
+const hoSave = l => { try { l.length ? localStorage.setItem(HO_KEY, JSON.stringify(l.slice(-4))) : localStorage.removeItem(HO_KEY); } catch (e) {} };
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+/* read what the email link brought, before the sign-in library tidies the address bar */
+const LINK_IN = (() => {
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const out = { h: q.get('h'), k: q.get('k'), err: h.get('error_code') || q.get('error_code') || '', errText: h.get('error_description') || q.get('error_description') || '', hasToken: !!(h.get('access_token') || q.get('code')) };
+  if (out.h || out.err) { q.delete('h'); q.delete('k'); q.delete('error'); q.delete('error_code'); q.delete('error_description'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + (out.hasToken ? location.hash : '')); } catch (e) {} }
+  out.mine = !!(out.h && hoLoad().some(x => x.hid === out.h));   // this is the same app/browser that asked for the link
+  return out;
+})();
+
+async function makeHandoff(email) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  try {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+    const pub = b64u(await crypto.subtle.exportKey('raw', kp.publicKey)), priv = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    const hid = b64u(crypto.getRandomValues(new Uint8Array(16)));
+    const l = hoLoad().filter(x => Date.now() - x.at < 60 * 60 * 1000); l.push({ hid, priv, email, at: Date.now() }); hoSave(l);
+    return { hid, pub };
+  } catch (e) { return null; }
+}
+async function sealFor(pubB64, obj) {
+  const pub = await crypto.subtle.importKey('raw', unb64u(pubB64), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, eph.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { epk: b64u(await crypto.subtle.exportKey('raw', eph.publicKey)), iv: b64u(iv), ct: b64u(ct) };
+}
+async function openSealed(privJwk, box) {
+  const priv = await crypto.subtle.importKey('jwk', privJwk, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']);
+  const epk = await crypto.subtle.importKey('raw', unb64u(box.epk), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const key = await crypto.subtle.deriveKey({ name: 'ECDH', public: epk }, priv, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(box.iv) }, key, unb64u(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+/* ----- asking for the link ----- */
+const isGmail = e => /@(gmail|googlemail)\.com$/i.test(e || '');
+async function obSendLink(resend) {
+  const email = (resend ? OB.form.email || '' : obVal('obEmail')).trim().toLowerCase();
+  OB.form.email = email;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { OB.err = email ? 'That email doesn’t look right. Check for typos' : 'Type your email to get your link'; return render(); }
+  if (/@(gmial|gmal|gamil|gnail)\.com$/.test(email)) { OB.err = `Did you mean ${email.replace(/@.*$/, '@gmail.com')}?`; return render(); }
+  if (!NET.online) { OB.err = 'You’re offline. Connect to the internet to get your link'; return render(); }
+  if (!cloudOn()) { OB.err = 'Can’t reach humm.. right now. Try again in a moment'; return render(); }
+  if (OB.linkWait && Date.now() < OB.linkWait && OB.linkTo === email) { OB.step = 'sent'; OB.err = ''; render(); startLinkTick(); return; }
+  OB.busy = true; OB.err = ''; render();
+  const ho = await makeHandoff(email);
+  const redirect = APP_URL() + (ho ? `?h=${ho.hid}&k=${ho.pub}` : '');
+  let error = null;
+  try { ({ error } = await CLOUD.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: redirect } })); } catch (e) { error = e; }
+  OB.busy = false;
+  if (error) {
+    const s = /after (\d+) seconds?/i.exec(error.message || '');
+    if (s && OB.linkTo === email) { OB.linkWait = Date.now() + (+s[1]) * 1000; OB.step = 'sent'; OB.err = ''; render(); startLinkTick(); return; }
+    OB.err = authErr(error).replace('another code', 'another link').replace('get a new code', 'get a new link'); render(); return;
+  }
+  OB.linkTo = email; OB.linkWait = Date.now() + 60000; OB.step = 'sent'; OB.err = ''; render(); startLinkTick(); startClaimPoll();
+  if (resend) flash('New link sent · use the newest email', true);
+}
+let linkTick = null;
+function startLinkTick() {
+  clearInterval(linkTick);
+  linkTick = setInterval(() => {
+    const b = app.querySelector('[data-act="obresendlink"]');
+    if (!b || OB.step !== 'sent') { clearInterval(linkTick); return; }
+    const left = Math.ceil(((OB.linkWait || 0) - Date.now()) / 1000);
+    b.disabled = left > 0; b.innerHTML = left > 0 ? `Send a new link in ${left}s` : 'Didn’t get it? <b>Send a new link</b>';
+    if (left <= 0) clearInterval(linkTick);
+  }, 500);
+}
+/* ----- waiting for the link to be tapped (here, in another tab, or in a browser) ----- */
+let claimT = null, claiming = false;
+function startClaimPoll() { clearInterval(claimT); claimT = setInterval(claimTick, 2500); claimTick(); }
+async function claimTick() {
+  if (claiming || CLOUD.user || !CLOUD.sb || !onboarding()) { if (CLOUD.user || !onboarding()) clearInterval(claimT); return; }
+  claiming = true;
+  try {
+    // opened in this same browser (another tab): the sign-in is already saved here
+    const { data } = await CLOUD.sb.auth.getSession();
+    if (data && data.session && data.session.user) { finishLinkSignIn(data.session.user); return; }
+    // opened in a browser: pick up the sealed sign-in it left for us
+    for (const ho of hoLoad()) {
+      const r = await CLOUD.sb.rpc('claim_handoff', { p_id: ho.hid });
+      if (r.error) { if (isMissing(r.error)) break; continue; }
+      const box = Array.isArray(r.data) ? r.data[0] : r.data;
+      if (!box || !box.ct) continue;
+      let tok = null; try { tok = await openSealed(ho.priv, box); } catch (e) {}
+      if (!tok || !tok.rt) continue;
+      const s = await CLOUD.sb.auth.setSession({ access_token: tok.at, refresh_token: tok.rt });
+      if (s.error || !s.data || !s.data.user) { OB.err = 'That sign-in didn’t come through. Send yourself a new link'; render(); continue; }
+      finishLinkSignIn(s.data.user); return;
+    }
+  } catch (e) {} finally { claiming = false; }
+}
+async function finishLinkSignIn(user) {
+  clearInterval(claimT); clearInterval(linkTick); hoSave([]);
+  const prev = acct.load(); if (!prev || !prev.me || prev.me.email !== (user.email || '').toLowerCase()) wipeLocalData();
+  if (navigator.vibrate) try { navigator.vibrate([12, 40, 18]); } catch (e) {}
+  CLOUD.user = user;
+  await afterSignIn(user);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && onboarding() && OB.step === 'sent') claimTick(); });
+window.addEventListener('focus', () => { if (onboarding() && OB.step === 'sent') claimTick(); });
+
+/* ----- the browser that opened the link: hand the sign-in to the app that asked for it ----- */
+async function handOffIfNeeded(session) {
+  if (!LINK_IN.h || !LINK_IN.k || LINK_IN.mine || LINK_IN.done) return false;
+  LINK_IN.done = true;
+  try {
+    const box = await sealFor(LINK_IN.k, { rt: session.refresh_token, at: session.access_token });
+    const r = await CLOUD.sb.rpc('put_handoff', { p_id: LINK_IN.h, p_payload: box });
+    if (r.error) throw r.error;
+    // this browser steps aside so the app's sign-in stays the only one (two copies would knock each other out)
+    try { await CLOUD.sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+    CLOUD.user = null; OB.step = 'handed'; OB.err = ''; render();
+    return true;
+  } catch (e) { return false; }   // couldn't hand it over: just carry on signed in here
+}
+const _cloudStartL = cloudStart;
+cloudStart = async function () {
+  if (LINK_IN.err) {   // an old or already-used link
+    const ho = hoLoad().slice(-1)[0];
+    OB.form.email = OB.form.email || (ho && ho.email) || '';
+    OB.linkErr = /expired|invalid/i.test(LINK_IN.err + LINK_IN.errText) ? 'That sign-in link has expired or was already used. Send yourself a fresh one below.' : (LINK_IN.errText || 'That link didn’t work. Send yourself a fresh one below.');
+  }
+  await _cloudStartL();
+  if (LINK_IN.err && !CLOUD.user) { OB.step = 'email'; OB.err = OB.linkErr; render(); }
+  else if (!CLOUD.user && onboarding() && hoLoad().length && ['welcome', 'email'].includes(OB.step)) {   // came back to the app while a link is on its way
+    const ho = hoLoad().slice(-1)[0]; if (Date.now() - ho.at < 60 * 60 * 1000) { OB.form.email = ho.email; OB.linkTo = ho.email; OB.step = 'sent'; render(); startClaimPoll(); }
+  }
+};
+const _afterSignInL = afterSignIn;
+afterSignIn = async function (user, quiet) {
+  if (LINK_IN.h && !LINK_IN.mine && !LINK_IN.done && CLOUD.sb) {
+    const { data } = await CLOUD.sb.auth.getSession();
+    if (data && data.session && await handOffIfNeeded(data.session)) return;
+  }
+  if (LINK_IN.mine) hoSave([]);
+  return _afterSignInL(user, quiet);
+};
+
+/* ----- screens ----- */
+const NAME_GUESS = e => { const l = String(e || '').split('@')[0].split(/[._\-+0-9]/)[0]; return l.length >= 2 && l.length <= 20 ? l[0].toUpperCase() + l.slice(1).toLowerCase() : ''; };
+const _onboardViewL = onboardView;
+onboardView = function () {
+  const f = OB.form, err = OB.err ? `<div class="ob-err" role="alert">${esc(OB.err)}</div>` : '';
+  if (['login', 'signup', 'forgot', 'confirm', 'code', 'newpass'].includes(OB.step)) OB.step = CLOUD.user ? OB.step : 'email';
+  if (OB.step === 'welcome') return `<div class="ob ob-center">
+      <div class="logo" aria-label="humm" style="font-size:46px;transform:none">humm<span class="logo-dots">..</span></div>
+      <div style="color:var(--accent);margin-top:26px">${flower(124)}</div>
+      <h1 class="ob-h" style="margin-top:18px">Music for two,<br>wherever you are</h1>
+      <p class="ob-p">Listen to the same song at the same time, leave little notes, and always know how far apart you are.</p>
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="ob" data-to="email">Continue with email</button>
+        <button class="press ob-btn ghost" data-act="ob" data-to="join">I have an invite code</button>
+        <p class="ob-fine">No passwords. We email you a link and you’re in.</p>
+      </div>
+    </div>`;
+  if (OB.step === 'email') return `<div class="ob">
+      ${obBack(OB.invite && pendingJoin() ? 'invited' : 'welcome')}
+      ${OB.invite && OB.invite.found && pendingJoin() ? `<div class="inv-chip">${I.heart('currentColor', 13)} Joining ${esc(OB.invite.name || 'your person')}</div>` : ''}
+      <h1 class="ob-h">What’s your email?</h1>
+      <p class="ob-p left">We’ll email you a link. Tap it and you’re in. New here or coming back, it’s the same.</p>
+      <div class="ob-form">
+        ${field('obEmail', 'Email', 'email', 'you@example.com', f.email, 'email')}
+        ${err}
+      </div>
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="obsendlink" ${OB.busy ? 'disabled' : ''}>${OB.busy ? '<span class="dlg-spin"></span> Sending your link…' : 'Email me a link'}</button>
+        <p class="ob-fine">Open the link on this phone and you’ll be signed in here.</p>
+      </div>
+    </div>`;
+  if (OB.step === 'sent') { const left = Math.ceil(((OB.linkWait || 0) - Date.now()) / 1000), e = f.email || OB.linkTo || '';
+    return `<div class="ob ob-center">
+      ${obBack('email')}
+      <div class="sent-doodle" style="color:var(--ink)">${mailDoodle}</div>
+      <h1 class="ob-h" style="margin-top:10px">Check your email</h1>
+      <p class="ob-p">We sent a link to <b style="color:var(--ink);overflow-wrap:anywhere">${esc(e)}</b>. Tap <b style="color:var(--ink)">Open humm..</b> in that email and this screen signs you in by itself.</p>
+      <div class="sent-wait" aria-live="polite"><span class="net-spin"></span>Waiting for you to tap the link</div>
+      ${err}
+      <div class="ob-foot">
+        ${isGmail(e) ? `<a class="press ob-btn" href="https://mail.google.com/mail/u/0/#search/humm" target="_blank" rel="noopener">Open Gmail</a>` : ''}
+        <button class="press ob-link" data-act="obresendlink" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Send a new link in ${left}s` : 'Didn’t get it? <b>Send a new link</b>'}</button>
+        <button class="press ob-link" data-act="ob" data-to="email" style="margin-top:0">Wrong email? <b>Change it</b></button>
+        <p class="ob-fine">Can’t find it? Look in Spam or Promotions.</p>
+      </div>
+    </div>`; }
+  if (OB.step === 'handed') return `<div class="ob ob-center">
+      <div class="handed-tick" aria-hidden="true">${svg(40, '<path d="m5 12.5 4.5 4.5L19 7"/>', 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"')}</div>
+      <h1 class="ob-h" style="margin-top:18px">You’re signed in</h1>
+      <p class="ob-p">Go back to the <b style="color:var(--ink)">humm..</b> app on your home screen. It’s already signed in and waiting for you.</p>
+      <div class="ob-foot">
+        <p class="ob-fine">You can close this tab.</p>
+        <button class="press ob-link" data-act="obhere">Use humm.. in this browser instead</button>
+      </div>
+    </div>`;
+  if (OB.step === 'name' && !f.name && CLOUD.user) f.name = NAME_GUESS(CLOUD.user.email);
+  if (OB.step === 'join') return `<div class="ob">
+      ${obBack(CLOUD.user ? (OB.joinBack || 'invite') : 'welcome')}
+      <div style="color:var(--accent)">${flower(72)}</div>
+      <h1 class="ob-h" style="margin-top:10px">Got an invite?</h1>
+      <p class="ob-p left">Type the code from their message, or paste the whole link.</p>
+      <div class="ob-form">
+        <label class="ob-field"><span>Invite code</span>
+          <span class="code-wrap ${OB.jc ? OB.jc.state : ''}"><b class="code-pre" aria-hidden="true">HUM-</b><input id="obCode" class="code-input" placeholder="4F7K" value="${esc((f.code || '').replace(/^HUM-?/, ''))}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" inputmode="text" aria-describedby="jcMsg"></span>
+        </label>
+        <div id="jcMsg" class="jc-msg ${OB.jc ? OB.jc.state : ''}" aria-live="polite">${OB.jc ? OB.jc.msg : ''}</div>
+        ${err}
+      </div>
+      <div class="ob-foot">
+        <button class="press ob-btn" data-act="objoin" ${OB.busy || !(OB.jc && OB.jc.state === 'ok') ? 'disabled' : ''}>${OB.busy ? '<span class="dlg-spin"></span> Connecting…' : OB.jc && OB.jc.state === 'ok' ? `Join ${esc(OB.jc.name || 'them')}` : 'Continue'}</button>
+      </div>
+    </div>`;
+  let h = _onboardViewL();
+  if (OB.step === 'invited') h = h.replace(/<button class="press ob-link" data-act="obinvlogin">[\s\S]*?<\/button>/, '<p class="ob-fine">No passwords. We email you a link and you’re in.</p>').replace('data-act="obinvsignup">Create my account', 'data-act="obinvsignup">Continue with email');
+  return h;
+};
+
+/* ----- invite codes: tidy as you type, check instantly, join in one tap ----- */
+const CODE_OK = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/;
+function tidyCode(v) {
+  v = String(v || '').toUpperCase();
+  const m = v.match(/HUM-?([A-Z0-9]{4})/); if (m) return m[1];          // pasted a link or a full code
+  return v.replace(/^HUM-?/, '').replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').replace(/I/g, '1').slice(0, 4);
+}
+let jcT = null, jcSeq = 0;
+function paintJoin() {
+  const w = app.querySelector('.code-wrap'), m = app.querySelector('#jcMsg'), b = app.querySelector('[data-act="objoin"]'), jc = OB.jc || { state: '', msg: '' };
+  if (w) w.className = 'code-wrap ' + jc.state; if (m) { m.className = 'jc-msg ' + jc.state; m.innerHTML = jc.msg; }
+  if (b) { b.disabled = !!OB.busy || jc.state !== 'ok'; b.innerHTML = OB.busy ? '<span class="dlg-spin"></span> Connecting…' : jc.state === 'ok' ? `Join ${esc(jc.name || 'them')}` : 'Continue'; }
+}
+async function checkJoinCode(raw) {
+  const c = tidyCode(raw), seq = ++jcSeq;
+  OB.form.code = c ? 'HUM-' + c : '';
+  if (c.length < 4) { OB.jc = c ? { state: '', msg: '' } : null; paintJoin(); return; }
+  if (/[01]/.test(c)) { OB.jc = { state: 'bad', msg: 'Codes don’t use 0 or 1. Check the letters against their message' }; paintJoin(); return; }
+  if (!CODE_OK.test(c)) { OB.jc = { state: 'bad', msg: 'That doesn’t look like a humm.. code' }; paintJoin(); return; }
+  const code = 'HUM-' + c;
+  if (CLOUD.couple && CLOUD.couple.invite_code === code) { OB.jc = { state: 'bad', msg: 'That’s your own code. Send it to your person instead' }; paintJoin(); return; }
+  if (!NET.online) { OB.jc = { state: 'bad', msg: 'You’re offline. Connect to check the code' }; paintJoin(); return; }
+  OB.jc = { state: 'busy', msg: '<span class="net-spin"></span> Checking…' }; paintJoin();
+  await loadInviteInfo(code);
+  if (seq !== jcSeq) return;
+  const iv = OB.invite || {};
+  OB.jc = !iv.found ? { state: 'bad', msg: `We couldn’t find ${code}. Check it against their message` }
+    : !iv.open ? { state: 'bad', msg: `${esc(iv.name || 'This')}${iv.name ? '’s' : ''} invite was already used. Ask for a fresh one` }
+    : { state: 'ok', name: iv.name || '', msg: `${I.heart('currentColor', 13)} ${esc(iv.name || 'Someone')}${iv.city ? ' in ' + esc(iv.city) : ''} invited you` };
+  paintJoin();
+}
+obJoin = async function () {
+  if (!OB.jc || OB.jc.state !== 'ok') { await checkJoinCode(obVal('obCode')); if (!OB.jc || OB.jc.state !== 'ok') return; }
+  const code = OB.form.code;
+  setPending(code);
+  if (uid()) { OB.busy = true; paintJoin(); return doJoin(code); }
+  OB.step = 'email'; OB.err = ''; render();         // straight to sign-in; the invite is remembered
+};
+
+/* ----- actions ----- */
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  switch (b.dataset.act) {
+    case 'obsendlink': obSendLink(false); break;
+    case 'obresendlink': obSendLink(true); break;
+    case 'obhere': hoSave([]); LINK_IN.h = null; OB.step = 'email'; OB.err = ''; render(); break;
+  }
+});
+app.addEventListener('input', e => { if (e.target.id === 'obCode') { const t = tidyCode(e.target.value); if (e.target.value !== t) e.target.value = t; clearTimeout(jcT); jcT = setTimeout(() => checkJoinCode(t), t.length === 4 ? 0 : 250); } }, true);
+app.addEventListener('paste', e => { if (e.target.id === 'obCode') { const t = (e.clipboardData && e.clipboardData.getData('text')) || ''; if (/HUM-?[A-Z0-9]{4}/i.test(t)) { e.preventDefault(); e.target.value = tidyCode(t); checkJoinCode(e.target.value); } } });
+app.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !onboarding()) return;
+  if (OB.step === 'email' && e.target.id === 'obEmail') { e.preventDefault(); e.stopImmediatePropagation(); obSendLink(false); }
+  if (OB.step === 'join' && e.target.id === 'obCode') { e.preventDefault(); e.stopImmediatePropagation(); obJoin(); }
+}, true);
+NEEDS_NET.obsendlink = NEEDS_NET.obresendlink = 'Getting a sign-in link needs the internet';
 
 render();
 cloudStart();
